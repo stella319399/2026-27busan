@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b3d63">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<title>釜山 12/31–1/4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 跨年釜山的隨身手冊，輕快、清楚、手機一手可用
+   IDEA: 一本隨身旅遊小冊＋地鐵路線：每天一頁，時間大字懸掛
+   PICTURE: 頂部冬夜海面、廣安大橋與跨年無人機光點，下方就是可用的行程表
+   COLOUR and TYPE: 深海藍為主、釜山地鐵 1 號線橘點綴、2 號線綠輔助；Noto Sans TC 900/400
+   LAYOUT: 分頁導覽（行程/餐廳/逛街/脆友情報/匯率/天氣/退稅/記帳/代購/想買/清單/資訊），窄螢幕單欄 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1620);--ink:light-dark(#111c26,#e8eef4);--mute:light-dark(#566472,#9aa8b6);
+--card:light-dark(#f4f6f9,#132230);--line:light-dark(#e1e6ec,#22313f);
+--sea:light-dark(#0b3d63,#7cc0ff);--deep:#0b3d63;--coral:light-dark(#e2630a,#ff9a4d);--teal:light-dark(#2e9e46,#6fd38a);
+--chip:light-dark(#e8f0f7,#16304a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sea)}
+h1,h2,h3{font-weight:900;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,5vw,34px)}h3{font-size:18px}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,14px)}
+.hero{position:relative;color:#fff;background:linear-gradient(#06182a,#0b3d63 60%,#12507c);overflow:hidden}
+.hero svg{position:absolute;inset:auto 0 0 0;width:100%;height:120px}
+.hero .wrap{position:relative;padding-top:28px;padding-bottom:104px}
+.hero h1{font-size:clamp(32px,7vw,52px)}
+.hero p{margin:6px 0 0;opacity:.92}
+.cd{display:inline-flex;gap:8px;align-items:baseline;margin-top:14px;background:rgba(255,255,255,.14);padding:6px 14px;border-radius:999px;font-weight:700}
+.cd b{font-size:22px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(4vw,14px);max-width:980px;margin:0 auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:9px 14px;border-radius:999px;font-weight:700;font-size:15px;min-height:40px}
+nav a.on{background:var(--sea);color:var(--bg)}
+.scroll{overflow-x:auto;scrollbar-width:none}
+section.view{display:none;padding:22px 0 60px}section.view.on{display:block}
+.days{display:flex;gap:8px;margin:14px 0 6px}
+.days button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:44px;text-align:left;line-height:1.25}
+.days button small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.days button.on{background:var(--coral);border-color:var(--coral);color:#fff}.days button.on small{color:#fff}
+.dayhead{margin:16px 0 8px}
+.dayhead p{margin:4px 0 0;color:var(--mute)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl .tm{font-weight:900;font-size:19px;color:var(--sea);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl .tm small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.tl .tt{font-weight:700;font-size:17px}
+.tl .nt{color:var(--mute);font-size:15px;margin-top:2px}
+.tl li.mv{padding:6px 0}.tl li.mv .tm{font-size:13px;font-weight:500;color:var(--mute)}
+.tl li.mv .tt{font-weight:500;font-size:14px;color:var(--mute)}
+.tl li.now{background:var(--chip);border-radius:12px;padding-inline:8px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:6px;margin-right:6px;background:var(--chip);color:var(--sea);white-space:nowrap}
+.tag.eat{background:#ffe7d6;color:#a44400}.tag.shop{background:#fff1c9;color:#7a5600}.tag.spot{background:#dff3e3;color:#1d6b33}.tag.car{background:#e8e4ff;color:#4a3aa8}
+.map{font-size:14px;font-weight:700;white-space:nowrap;text-decoration:none;margin-left:6px}
+.warn{background:light-dark(#fff4ec,#2a1c12);border-left:4px solid var(--coral);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:15px}
+.warn ul{margin:4px 0;padding-left:20px}
+.card{background:var(--card);border-radius:16px;padding:16px 18px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.grid .card{margin:0}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.filters button,.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:40px}
+.filters button.on{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.btn.pri{background:var(--coral);color:#fff;border-color:var(--coral);font-weight:700}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+label{font-size:14px;color:var(--mute);display:block;margin-bottom:4px}
+.meta{font-size:14px;color:var(--mute);margin:4px 0}
+.price{font-weight:700;color:var(--coral)}
+.conv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:end}
+.big{font-size:clamp(34px,9vw,58px);font-weight:900;line-height:1;color:var(--sea);font-variant-numeric:tabular-nums}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--teal)}
+.row{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.kpi{display:flex;flex-wrap:wrap;gap:22px;align-items:baseline}
+.kpi div b{display:block;font-size:clamp(26px,6vw,38px);font-weight:900;color:var(--sea);font-variant-numeric:tabular-nums}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.chk input{width:24px;height:24px;min-height:0;flex:none}
+.chk li.done span{text-decoration:line-through;color:var(--mute)}
+.jp{font-size:clamp(24px,6vw,34px);font-weight:900;line-height:1.3}
+.status{font-size:13px;color:var(--mute)}
+details summary{cursor:pointer;font-weight:700;padding:6px 0}
+.floor b{color:var(--sea)}
+ul.it{list-style:none;margin:8px 0 0;padding:0}
+ul.it li{padding:9px 0;border-bottom:1px solid var(--line)}
+ul.it li:last-child{border-bottom:0}
+.d{margin:3px 0 0;font-size:15px}
+.cm{margin:4px 0 0;font-size:14px;color:var(--mute);padding-left:10px;border-left:3px solid var(--teal)}
+.src{font-size:13px;margin-top:4px;color:var(--mute)}
+.src a{margin-right:8px;white-space:nowrap}
+.secttl{margin:24px 0 4px;font-size:22px;padding-bottom:6px;border-bottom:3px solid var(--coral)}
+@media(max-width:600px){.conv{grid-template-columns:1fr}.tl li{grid-template-columns:4.4em minmax(0,1fr)}table{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.view.on{animation:f .25s ease}@keyframes f{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>釜山跨年 5 天 4 夜</h1>
+    <p>2026/12/31（四）– 2027/1/4（一）・住廣安里 Withus Ocean 1 晚＋西面皇后飯店 3 晚・廣安里無人機跨年秀</p>
+    <div class="cd" id="cd">出發倒數</div>
+  </div>
+  <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="#ffd0a8"><circle cx="380" cy="18" r="2.4"/><circle cx="410" cy="12" r="2.4"/><circle cx="440" cy="9" r="2.4"/><circle cx="470" cy="12" r="2.4"/><circle cx="500" cy="18" r="2.4"/><circle cx="395" cy="30" r="2"/><circle cx="485" cy="30" r="2"/><circle cx="440" cy="26" r="2.4"/></g>
+    <path d="M120 70 L360 44 L600 70 L840 44 L1080 70" fill="none" stroke="#f06e00" stroke-width="3"/>
+    <path d="M360 44 V78 M840 44 V78" stroke="#f06e00" stroke-width="5"/>
+    <path d="M0 74 H1200" stroke="#f06e00" stroke-width="2" opacity=".7"/>
+    <path d="M0 80 Q150 70 300 80 T600 80 T900 80 T1200 80 V120 H0Z" fill="#12507c" opacity=".7"/>
+    <path d="M0 94 Q200 84 400 94 T800 94 T1200 94 V120 H0Z" fill="var(--bg)"/>
+  </svg>
+</header>
+<nav><div class="scroll" id="nav">
+  <a href="#plan">每日行程</a><a href="#food">餐廳</a><a href="#shop">景點・逛街</a><a href="#intel">脆友情報</a><a href="#clinic">醫美比價</a><a href="#won">匯率換算</a><a href="#weather">天氣</a><a href="#tax">退稅</a><a href="#money">記帳</a><a href="#buy">代購</a><a href="#want">想買</a><a href="#lists">清單</a><a href="#info">實用資訊</a>
+</div></nav>
+
+<main class="wrap">
+<section class="view" id="v-plan">
+  <h2>每日行程</h2>
+  <div class="days scroll" id="days"></div>
+  <div id="dayview"></div>
+</section>
+
+<section class="view" id="v-food">
+  <h2>餐廳介紹</h2>
+  <p class="meta">你行程文件裡列的店全部都在這裡，依區域分類；標「行程中」的是已排進行程的店。群組脆友分享的店另外整理在「<a href="#intel">脆友情報</a>」。營業時間來自你的筆記，出發前建議再看一次 Naver 地圖。</p>
+  <p class="meta">你的食物許願區：烤肉、牛骨湯、中華料理、海鮮粥。</p>
+  <input id="fq" type="search" placeholder="搜尋店名、地區或菜色" aria-label="搜尋餐廳">
+  <div class="filters" id="ff"></div>
+  <div class="grid" id="flist"></div>
+</section>
+
+<section class="view" id="v-shop">
+  <h2>景點・逛街</h2>
+  <div class="filters" id="sf"></div>
+  <div id="slist"></div>
+</section>
+
+<section class="view" id="v-intel">
+  <h2>脆友情報彙整</h2>
+  <p class="meta">整理自 Threads 群組「韓國首爾」11/4–12/16 的釜山貼文與留言，加上之前分享的超市、美妝、藥局情報。綠線是留言裡的心得補充；標「★新增」「★更新」的是 12/16 補上的。點作者可開原貼文。</p>
+  <input id="iq" type="search" placeholder="搜尋店名、品項，例如 豬肉湯飯、PDRN" aria-label="搜尋情報">
+  <div class="filters" id="iar" aria-label="依區域篩選"></div>
+  <div class="filters" id="isec" aria-label="依類別篩選"></div>
+  <p class="meta" id="icnt"></p>
+  <div id="ilist2"></div>
+  <details class="card"><summary>群組分享的釜山貼文來源（依分享順序）</summary><div class="scroll"><table><thead><tr><th>發文日</th><th>作者</th><th>內容</th></tr></thead><tbody id="isrc"></tbody></table></div></details>
+</section>
+
+<section class="view" id="v-clinic">
+  <h2>釜山醫美比價</h2>
+  <p class="meta">10 家診所的 12 月聖誕／新客活動價（你之前整理的比價表）。台幣用「韓元換算」頁的匯率算。1/4 下午排的是 LIZON 西面店。</p>
+  <div class="filters" id="ctax"><button data-t="base" class="on">海報價（未稅）</button><button data-t="taxed">結帳價（含 10% 稅）</button></div>
+  <div class="filters" id="cpipe"></div>
+  <div class="filters" id="ccat"></div>
+  <input id="cq" type="search" placeholder="搜尋療程，例如 Potenza、唾液腺、ONDA" aria-label="搜尋療程">
+  <div id="cnote"></div>
+  <div id="clist"></div>
+  <div class="card"><h3>預算試算</h3>
+    <p class="meta">選一家診所，勾想做的項目。</p>
+    <select id="ccl" aria-label="選擇診所"></select>
+    <div id="citems" style="margin-top:10px"></div>
+    <p id="ctot" style="margin:10px 0;font-size:18px;font-weight:700;color:var(--sea)"></p>
+    <button class="btn" id="creset">清空重選</button>
+  </div>
+  <div class="card"><h3>注意事項</h3><ul>
+    <li><b>含稅：</b>只有 THE FIRST 的海報價已含 10% 稅，其他 9 家都要另加 10%。按上方「結帳價」看實際刷卡金額。</li>
+    <li><b>探頭費：</b>Dr.Evers 15.9 萬、WANNA BE 29.9 萬、THE FIRST、FILLSTOX 都含探頭；DDAY 12 萬、JRYN、AOS 部分套餐可能另收探頭費。</li>
+    <li><b>新客價每人限 1 次：</b>Dr.Evers、WANNA BE、LIZON、DDAY 的超低體驗價只限初診、每項限用 1 次，預約時出示活動海報。</li>
+    <li>醫美在韓國可以辦退稅（附加稅退還），在診所開退稅單，機場辦理，見「<a href="#tax">退稅</a>」。</li>
+    <li>價格是 12 月活動，1 月可能變動，預約前用 LINE／KakaoTalk 跟診所確認。</li>
+  </ul></div>
+</section>
+
+<section class="view" id="v-won">
+  <h2>韓元換算</h2>
+  <div class="card">
+    <div class="conv">
+      <div><label for="krw">韓元 ₩</label><input id="krw" type="number" inputmode="decimal" value="10000"></div>
+      <div><label>約等於台幣</label><div class="big" id="twd">NT$ 0</div></div>
+    </div>
+    <div class="quick" id="qk"></div>
+    <div class="conv" style="margin-top:18px">
+      <div><label for="twdin">台幣 NT$ → 韓元</label><input id="twdin" type="number" inputmode="decimal" placeholder="輸入台幣"></div>
+      <div><label>約等於韓元</label><div class="big" id="krwout" style="font-size:clamp(26px,7vw,40px)">₩ 0</div></div>
+    </div>
+    <p class="meta">心算小撇步：韓元去掉三個 0 再乘以 <b id="tip1">22</b>，就是大概的台幣。例：₩15,000 ≈ 15 × <span id="tip2">22</span> ≈ NT$ <span id="tip3">330</span>。</p>
+  </div>
+  <div class="card">
+    <p style="margin:0 0 8px"><b id="rateline">匯率讀取中…</b></p>
+    <label for="rate">自己設定匯率（1 台幣 = ? 韓元，例如換錢所給 42）</label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="rate" type="number" step="0.01" inputmode="decimal" style="max-width:180px"><button class="btn" id="rateReset">改回即時匯率</button></div>
+    <p class="meta">即時匯率是國際市場的中間價，每天更新。實際換錢會比較差：台灣換韓元現金通常最貴，建議帶台幣到釜山換錢所換（南浦、西面的換錢所匯率最好，見「<a href="#intel">脆友情報</a>」的換錢）。換到的匯率填在上面，全站（記帳、代購、想買）就會改用你的匯率。刷卡另外再加發卡銀行的海外手續費（通常 1.5%）。</p>
+  </div>
+  <div class="card"><h3>價錢速查表</h3><table id="ptab"><thead><tr><th class="n">韓元</th><th class="n">台幣</th><th class="n">韓元</th><th class="n">台幣</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="view" id="v-weather">
+  <h2>天氣</h2>
+  <p class="meta" id="wxst">天氣讀取中…</p>
+  <div class="card" id="wxnow"></div>
+  <h3 style="margin-top:18px">旅行這幾天</h3>
+  <div class="grid" id="wlist" style="margin-top:10px"></div>
+  <div class="card">
+    <h3>年底年初的釜山</h3>
+    <p>釜山 1 月是一年最冷的時候：白天大約 6–9°C，早晚常在 0°C 上下，很少下雨但<b>海風非常冷</b>，體感常在零度以下。跨年夜在廣安里海邊站好幾個小時等無人機秀，會比你想的冷很多。</p>
+    <p><b>穿搭：</b>羽絨外套、發熱衣、圍巾、毛帽、手套、口罩（擋風）、暖暖包，好走的鞋。脆友也提醒「海邊風大，羽絨外套、帽子、口罩都要帶」。日出約 07:30，日落約 17:25。</p>
+    <p class="meta">天氣資料來源：Open-Meteo。預報最多看得到 16 天後。</p>
+  </div>
+</section>
+
+<section class="view" id="v-tax">
+  <h2>韓國退稅</h2>
+  <div class="card" style="background:var(--deep);color:#fff">
+    <p style="margin:0;font-size:18px;font-weight:700">一句話：同一家店單次結帳滿 ₩15,000，帶護照，就能退稅；大部分店可以結帳時直接扣（即時退稅）。</p>
+    <p style="margin:8px 0 0;opacity:.9">韓國的標價已經含 10% 增值稅。實際退回來的錢會扣退稅公司手續費，大約是含稅價的 5–8%，不是整整 10%。</p>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>能不能退？</h3>
+      <ul style="padding-left:20px;margin:6px 0">
+        <li><b>同一家店、單次結帳</b>滿 <b>₩15,000</b>（不同天、不同店不能合併）。</li>
+        <li>店門口或收銀台有 <b>TAX FREE / TAX REFUND</b> 標誌（Global Blue、Easy Tax Refund 等）。</li>
+        <li>結帳時出示<b>護照正本</b>。</li>
+        <li>商品要在購買後 3 個月內帶出境，<b>不能拆封使用</b>。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>兩種退法</h3>
+      <p style="margin:6px 0"><b>① 即時退稅（店內直接扣）</b>：結帳時說「택스 리펀 해 주세요」，給護照，付的就是扣完稅的價錢。單筆和整趟旅行有金額上限，網路上的說法不一（單筆 70 萬或 100 萬韓元、整趟 250 萬或 500 萬韓元），以店家當場說明為準；超過的部分改用②。</p>
+      <p style="margin:6px 0"><b>② 先付全額、拿退稅單</b>：大額消費或店家不能即時退稅時，店家給退稅單（紙本或電子），到市區退稅櫃台（樂天百貨、新世界 3F 外國人服務中心）或金海機場的退稅機領。</p>
+    </div>
+  </div>
+  <div class="card"><h3>1/4 金海機場這樣做</h3>
+    <ol style="padding-left:22px;margin:6px 0">
+      <li><b>先別託運！</b>手上有「退稅單」的話，先找出境前的退稅 KIOSK 或海關櫃台，刷護照、掃退稅單。</li>
+      <li>如果系統要求海關確認（網路說法是退稅金額較高時，例如超過 ₩75,000），要帶著<b>沒拆封的商品、收據、護照</b>給海關看過再託運。</li>
+      <li>過安檢出境後，管制區內也有退稅機或退稅櫃台可以領錢。</li>
+      <li>只用即時退稅、手上沒有退稅單的人，通常不用另外辦；但如果有<b>市區退稅</b>（在百貨退稅櫃台先領了現金），一定要在機場完成出境確認，否則會被從信用卡扣回（脆友提醒）。</li>
+    </ol>
+    <div class="warn">22:10 起飛，退稅＋託運＋安檢加起來，建議 <b>20:00 前</b>到機場。機場內退稅櫃台、海關的實際位置看現場指標，各家說法不一。</div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>大概能退多少？</h3>
+      <label for="taxin">含稅總價（韓元，同一家店單次結帳）</label>
+      <input id="taxin" type="number" inputmode="decimal" placeholder="例：120000">
+      <div style="margin-top:12px" class="big" id="taxout">₩0</div>
+      <p class="meta" id="taxmeta">輸入金額看看</p>
+    </div>
+    <div class="card"><h3>這次行程的退稅地點</h3>
+      <ul style="padding-left:20px;margin:6px 0">
+        <li><b>新世界 Centum City</b>（⚠️ 1/1 可能休館）：3F 外國人服務中心先辦會員卡（每月 5 次 95 折），同一層有退稅櫃台。</li>
+        <li><b>樂天 Premium Outlet 東釜山（1/1）</b>：1F 有退稅櫃台。</li>
+        <li><b>Olive Young、藥局、HETRAS、SCENTICA</b>：多數可以結帳直接扣稅，結帳時給護照。</li>
+        <li><b>西面樂天百貨（1/3）</b>：7–8F 是免稅店（美元標價、要出示護照與機票資訊），和退稅是兩回事。</li>
+        <li><b>大創</b>：脆友說影島店不能退稅，其他店要問。</li>
+      </ul>
+    </div>
+  </div>
+  <p class="meta">資料來源：<a href="https://www.money101.com.tw/blog/%E9%9F%93%E5%9C%8B%E9%80%80%E7%A8%85">Money101 2026 韓國退稅</a>、<a href="https://creatrip.com/blog/414">Creatrip 退稅說明</a>、<a href="https://citiesinsider.com/country/south-korea/busan/vat-refunds/ko">釜山退稅（Cities Insider）</a>。各來源的即時退稅上限與海關確認門檻不一致，以店家和機場現場說明為準。</p>
+</section>
+
+<section class="view" id="v-money">
+  <h2>記帳</h2>
+  <p class="status" id="syncst" style="font-size:15px;font-weight:700">還沒連上 Google 試算表，記帳先存在這台手機。</p>
+  <div class="card">
+    <div class="kpi" id="kpi"></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:10px">新增一筆</h3>
+    <form id="ef" class="form">
+      <div><label for="ed">日期</label><select id="ed"></select></div>
+      <div style="grid-column:span 2"><label for="en">項目</label><input id="en" required placeholder="例：山莊1988 晚餐"></div>
+      <div><label for="ea">金額（韓元）</label><input id="ea" type="number" inputmode="decimal" required placeholder="₩"></div>
+      <div><label for="ec">分類</label><select id="ec"></select></div>
+      <div><label for="ep">付款方式</label><select id="ep"><option>現金</option><option>Richart</option><option>CUBE</option><option>吉鶴卡</option><option>J卡</option><option>LINE Pay</option><option>WOWPASS</option><option>T-money</option><option>其他</option></select></div>
+      <div><label for="ew">誰付的</label><select id="ew"></select></div>
+      <div><label for="es">分攤</label><select id="es"><option value="split">兩人平分</option><option value="own">只算付款人</option></select></div>
+      <div style="align-self:end"><button class="btn pri" style="width:100%">記下來</button></div>
+    </form>
+    <p class="meta" id="ehint">NT$ 換算用「匯率換算」頁設定的匯率。</p>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>每天花多少</h3><div id="byday"></div></div>
+    <div class="card"><h3>花在哪裡</h3><div id="bycat"></div></div>
+  </div>
+  <div class="card"><h3>分帳結算</h3><div id="settle"></div>
+    <details><summary>改旅伴名字</summary><div class="form"><div><label for="n0">旅伴 1</label><input id="n0"></div><div><label for="n1">旅伴 2</label><input id="n1"></div><div style="align-self:end"><button class="btn" id="nsave">儲存</button></div></div></details>
+  </div>
+  <details class="card"><summary>Google 試算表設定</summary>
+    <p class="meta">把 Apps Script 給你的「網頁應用程式網址」貼在這裡，記帳和清單就會存到試算表，兩人都看得到同一份。</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="surl" placeholder="https://script.google.com/macros/s/.../exec" aria-label="Apps Script 網址"><button class="btn pri" id="ssave">連線</button><button class="btn" id="sreload">重新整理</button></div>
+    <p class="meta" style="margin-top:10px">設定好之後，按下面按鈕複製「分享連結」傳給鈺淳，對方打開就會自動連到同一份試算表。</p>
+    <button class="btn" id="scopy">複製分享連結</button> <span class="status" id="scopyst"></span>
+  </details>
+  <div class="card"><h3>明細</h3><div class="scroll"><table id="etab"><thead><tr><th>日期</th><th>項目</th><th>分類</th><th>付款</th><th class="n">韓元</th><th class="n">台幣</th><th></th></tr></thead><tbody></tbody></table></div><p class="meta" id="empty">還沒有記錄。上面輸入第一筆吧。</p></div>
+</section>
+
+<section class="view" id="v-buy">
+  <h2>代購</h2>
+  <p class="status" id="buyst" style="font-size:15px;font-weight:700"></p>
+  <div class="card"><div class="kpi" id="bkpi"></div></div>
+  <details class="card"><summary>報價設定：<span id="bsetsum"></span></summary>
+    <div class="form" style="margin-top:8px">
+      <div><label for="qrate">報價匯率（韓元標價 ×）</label><input id="qrate" type="number" step="0.0001" inputmode="decimal"></div>
+      <div><label for="qcig">菸 加價 %</label><input id="qcig" type="number" step="1" inputmode="decimal"></div>
+      <div style="align-self:end"><button class="btn" type="button" id="qsave">儲存設定</button></div>
+    </div>
+    <p class="meta">報價＝韓元標價 × 報價匯率（菸再加上加價 %），四捨五入到元。預設 0.026 只是暫定值（即時匯率約 0.022 再加一點），請改成你這次要用的數字。「賺多少」的成本用「匯率換算」頁的匯率。</p>
+  </details>
+  <div class="card">
+    <h3 style="margin-bottom:10px" id="bftitle">新增代購</h3>
+    <form id="bf" class="form">
+      <div><label for="bwho">訂購人</label><input id="bwho" required list="bwholist" placeholder="例：小美"><datalist id="bwholist"></datalist></div>
+      <div><label for="bsrc">訂購來源</label><input id="bsrc" list="bsrclist" placeholder="Threads、FB…"><datalist id="bsrclist"><option value="Threads"><option value="FB"><option value="IG"><option value="LINE"><option value="朋友"><option value="家人"></datalist></div>
+      <div style="grid-column:span 2"><label for="bitem">商品</label><input id="bitem" required placeholder="例：PDRN 修護霜"></div>
+      <div><label for="bkind">類型</label><select id="bkind"><option value="g">一般商品</option><option value="f">食品飲料</option><option value="c">菸（加價）</option></select></div>
+      <div><label for="bqty">數量</label><input id="bqty" type="number" inputmode="numeric" min="1" value="1"></div>
+      <div><label for="bprice">標價單價（韓元，含稅）</label><input id="bprice" type="number" inputmode="decimal" placeholder="店裡標的價錢"></div>
+      <div><label for="bpre">未稅單價（韓元）</label><input id="bpre" type="number" inputmode="decimal" placeholder="填一個就會自動算另一個"></div>
+      <div><label for="bx">標價 × <span id="bxr">0.026</span>（台幣）</label><input id="bx" readonly tabindex="-1" style="background:var(--card)"></div>
+      <div><label for="bquote">報價單價（台幣）</label><input id="bquote" type="number" inputmode="decimal" placeholder="自動帶入，可以改"></div>
+      <div><label for="bshop">哪裡買</label><input id="bshop" placeholder="例：Olive Young 西面"></div>
+      <div><label for="bpay">付款方式</label><select id="bpay"><option>現金</option><option>Richart</option><option>CUBE</option><option>吉鶴卡</option><option>J卡</option><option>LINE Pay</option><option>WOWPASS</option><option>T-money</option><option>其他</option></select></div>
+      <div><label for="btf">有沒有辦退稅</label><select id="btf"><option value="0">沒有辦退稅</option><option value="1">有辦退稅（約退 7%）</option></select></div>
+      <div><label for="bstat">狀態</label><select id="bstat"><option>待買</option><option>已買到</option><option>買不到</option><option>已交貨</option></select></div>
+      <div style="grid-column:span 2"><label for="bnote">備註</label><input id="bnote" placeholder="例：要粉紅色"></div>
+      <div style="grid-column:1/-1" class="card" id="bprev"></div>
+      <div style="align-self:end;display:flex;gap:8px"><button class="btn pri" style="flex:1" id="bsave">新增</button><button class="btn" type="button" id="bcancel" style="display:none">取消</button></div>
+    </form>
+  </div>
+  <div class="filters" id="bfil"></div>
+  <div id="blist"></div>
+</section>
+
+<section class="view" id="v-want">
+  <h2>想買的東西</h2>
+  <p class="status" id="wantst" style="font-size:15px;font-weight:700"></p>
+  <div class="card"><div class="kpi" id="wkpi"></div></div>
+  <div class="card">
+    <h3 style="margin-bottom:10px" id="wftitle">新增想買的東西</h3>
+    <form id="wf" class="form">
+      <div style="grid-column:span 2"><label for="witem">想買的東西</label><input id="witem" required placeholder="例：SCENTICA 廣安里限定香"></div>
+      <div><label for="wfor">買給誰</label><input id="wfor" list="wforlist" value="自己"><datalist id="wforlist"><option value="自己"><option value="鈺淳"><option value="媽媽"><option value="爸爸"><option value="家人"><option value="朋友"></datalist></div>
+      <div><label for="wch">購買通路</label><input id="wch" list="wchlist" placeholder="例：西面地下街"><datalist id="wchlist"><option value="Olive Young"><option value="藥局"><option value="大創"><option value="樂天超市"><option value="西面地下街"><option value="田浦咖啡街"><option value="南浦光復路"><option value="國際市場"><option value="新世界 Centum City"><option value="樂天 Outlet"><option value="樂天百貨"><option value="金海機場"></datalist></div>
+      <div><label for="wkind">類型</label><select id="wkind"><option value="g">一般商品</option><option value="f">食品飲料</option></select></div>
+      <div><label for="wqty">數量</label><input id="wqty" type="number" inputmode="numeric" min="1" value="1"></div>
+      <div><label for="wprice">標價單價（韓元，含稅）</label><input id="wprice" type="number" inputmode="decimal" placeholder="店裡標的價錢"></div>
+      <div><label for="wpre">未稅單價（韓元）</label><input id="wpre" type="number" inputmode="decimal" placeholder="填一個就會自動算另一個"></div>
+      <div><label for="wpay">付款方式</label><select id="wpay"><option>現金</option><option>Richart</option><option>CUBE</option><option>吉鶴卡</option><option>J卡</option><option>LINE Pay</option><option>WOWPASS</option><option>T-money</option><option>其他</option></select></div>
+      <div style="grid-column:span 2"><label for="wnote">備註</label><input id="wnote" placeholder="例：要 M 號"></div>
+      <div style="align-self:end;display:flex;gap:8px"><button class="btn pri" style="flex:1" id="wsave">新增</button><button class="btn" type="button" id="wcancel" style="display:none">取消</button></div>
+    </form>
+    <p class="meta">價錢不知道可以先空白，買到再按「修改」補上。勾「已買」不會自動記進「記帳」，要算進兩人分帳的話，記帳頁再記一筆。</p>
+  </div>
+  <div class="filters" id="wfil"></div>
+  <div id="wlist2"></div>
+</section>
+
+<section class="view" id="v-lists">
+  <h2>清單</h2>
+  <div class="grid">
+    <div class="card"><h3>出發前準備</h3><ul class="chk" id="prep"></ul></div>
+    <div class="card"><h3>行李清單</h3><ul class="chk" id="pack"></ul></div>
+  </div>
+</section>
+
+<section class="view" id="v-info">
+  <h2>實用資訊</h2>
+  <div class="grid">
+    <div class="card" style="background:var(--deep);color:#fff">
+      <p style="margin:0 0 6px;opacity:.85">給計程車司機看・12/31 住宿</p>
+      <div class="jp">광안리 위드어스 오션</div>
+      <div class="jp" style="font-size:clamp(18px,4.6vw,24px)">부산 수영구 광남로94번길 16 (20층)</div>
+      <p style="margin:6px 0 0">TEL +82-51-757-7891</p>
+    </div>
+    <div class="card" style="background:var(--deep);color:#fff">
+      <p style="margin:0 0 6px;opacity:.85">給計程車司機看・1/1–1/4 住宿</p>
+      <div class="jp">퀸즈호텔 서면 부산</div>
+      <div class="jp" style="font-size:clamp(18px,4.6vw,24px)">부산 부산진구 부전로 56</div>
+      <p style="margin:6px 0 0">TEL +82-51-806-8871・地址以訂房確認信為準</p>
+    </div>
+  </div>
+  <div class="grid" id="ilist" style="margin-top:12px"></div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const nv=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
+const mapA=q=>q?` <a class="map" href="${nv(q)}" target="_blank" rel="noopener">Naver ↗</a><a class="map" href="${gm(q)}" target="_blank" rel="noopener">Google ↗</a>`:'';
+const th=s=>{const[u,c]=s.split('/');return 'https://www.threads.com/@'+u+'/post/'+c};
+const LS={get(k,d){try{const v=localStorage.getItem('bsn_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bsn_'+k,JSON.stringify(v))}catch(e){}}};
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+
+/* ===== 行程 ===== */
+const K={fly:['✈ 航班',''],car:['移動','car'],eat:['吃','eat'],shop:['逛','shop'],spot:['玩','spot'],stay:['住','']};
+const DAYS=[
+{d:'2026-12-31',l:'12/31 四',t:'抵達與廣安里／海雲台跨年',area:'海雲台・廣安里',
+ warn:`<ul><li><b>行李：</b>飯店 16:00 才能入住，但你們 06:10 就到。行程是從機場直接去海雲台，等於拖著行李玩一整天。建議機場出來先到廣安里飯店寄放行李（地鐵 2 號線往海雲台會經過廣安站／金蓮山站，順路），訂房網站說 Withus 的報到地點可能跟飯店不同，<b>前一天先打電話問寄放和報到位置</b>。</li><li><b>跨年夜：</b>官方公告廣安里無人機跨年秀是 <b>23:50 一場、3,000 台＋雷射</b>。回廣安里後就不再去海雲台，海雲台燈光節（18:00 亮燈）趁 17:30 逛 HETRAS 時順便看。晚餐後早點到海邊卡位，海風很冷，穿最厚的。</li><li>跨年夜晚餐人很多，갯벌의조개 或 첨벙 建議先訂位。地鐵去年跨年有延長，今年還沒公告。</li></ul>`,
+ it:[['02:50','06:10','fly','桃園機場 T1 → 金海機場','國際線 1 樓、GATE 4 旁換 Visit Busan Pass 實體卡（也有 24 小時自助領卡機，領卡後要掃卡片背面 QR 開卡）'],
+ ['06:10','07:00','stay','入境、領行李','電子入境卡網站 12/14–1/6 維修，要填紙本入境卡（見「實用資訊」）'],
+ ['07:00','08:30','car','金海機場 → 海雲台','金海輕軌到沙上站，轉地鐵 2 號線往萇山方向（建議中途在廣安／金蓮山站先放行李）','mv'],
+ ['08:30','10:00','eat','早餐：水邊最高豬肉湯飯 尾浦店 或 巨大牛骨湯','二選一，見「餐廳」','','수변최고돼지국밥 미포점'],
+ ['10:00','14:00','spot','ClubD Oasis 汗蒸幕水上樂園','Busan Pass 紫色 A 區・10:00–21:00・限 4 小時','','클럽디오아시스'],
+ ['15:00','15:30','spot','海雲台藍線公園 天空膠囊列車（尾浦→青沙浦）','一定要提前預約，車廂最多 4 人；入口別跟海岸列車搞混','','해운대블루라인파크 미포정거장'],
+ ['15:30','17:00','eat','青沙浦海景咖啡廳，搭海岸列車回海雲台','膠囊列車站旁有 ClamSand 貝殼夾心餅（濃巧克力一天 10 盒）・海岸列車是 Pass 藍色 B 區','','청사포'],
+ ['17:30','18:30','shop','HETRAS 海雲台店 ＆ AMORE BUSAN＋順看海雲台燈光節','都在海雲台站 5 號出口：HETRAS 龜南路 42、AMORE 龜南路 36（11:00–22:00）・燈光節 18:00 亮燈（海雲台海水浴場、龜南路），今天唯一看燈光節的時間','','헤트라스 해운대'],
+ ['18:30','19:30','stay','Gwangalli Withus Ocean Check-in','광남로94번길 16（20F）・TEL 051-757-7891・入住 16:00','','광안리 위드어스 오션'],
+ ['20:00','22:00','eat','晚餐：갯벌의조개 광안리점（海鮮鍋）或 첨벙 廣安店（生魚片）','跨年夜建議先訂位','','갯벌의조개 광안리점'],
+ ['22:00','00:30','spot','廣安里海邊等跨年無人機秀','23:50 一場、3,000 台＋雷射（釜山市公告）・飯店就在廣安里，走路回去；天候不佳可能取消或延後','','광안리해수욕장']]},
+{d:'2027-01-01',l:'1/1 五',t:'Skyline、Outlet 與 Centum City 購物',area:'機張・Centum・西面',
+ warn:`<ul><li><b>今天換飯店（廣安里 → 西面），退房時間 12:00。</b>行程一早就去機張，行李要先處理：建議退房後搭計程車先把行李放到西面皇后飯店（約 20–25 分鐘）再出發，或請 Withus 寄放、晚上繞回來拿。</li><li>廣安里 → 機張 Skyline Luge 計程車約 40 分鐘，09:00 吃早餐、10:00 玩 Luge 很趕，可以早餐吃快一點或 Luge 晚一點。</li><li><b>⚠️ 新世界 Centum City 1/1 很可能休館：</b>百貨休館日整理網站（12/16 更新）列 1/1 為休館，나무위키 也寫每年 1/1 休館；新世界官網還沒有明確公告。裡面的 SPA LAND 汗蒸幕也會一起休。建議把新世界改到 1/3 下午（西面搭地鐵 2 號線約 25 分鐘），1/1 下午改逛 Outlet 久一點、或早點回西面。</li><li>樂天 Outlet 東釜山：12 月沒有休館，1 月還沒公告（官方資料寫休館日是農曆春節、中秋當天），1/1 應該有開；客服 1577-0001。</li></ul>`,
+ it:[['09:00','','eat','廣安里早餐：Isaac Toast 或 EGG DROP','二選一','','에그드랍 광안리점'],
+ ['','','car','廣安里 → 機張','計程車約 40 分鐘','mv'],
+ ['10:00','12:00','spot','Skyline Luge 釜山（斜坡滑車）','Busan Pass 紫色 A 區・12/31–1/4 都有營業','','스카이라인루지 부산'],
+ ['12:00','13:30','eat','午餐：龍宮海鮮炸醬麵 或 百年土種參雞湯','龍宮在 Luge 出口對面；參雞湯往 Outlet 方向走 10 分鐘，10:30 開','','용궁해물쟁반짜장'],
+ ['13:30','15:30','shop','樂天 Premium Outlet 東釜山','Outlet 區＋Mall 區（樓層見「景點・逛街」）・樂天超市、Olive Young 在裡面','','롯데프리미엄아울렛 동부산점'],
+ ['','','car','機張 → Centum City','計程車約 25 分鐘','mv'],
+ ['15:30','18:30','shop','⚠️ 新世界 Centum City（1/1 可能休館，見上方）','先到 3F 外國人服務中心辦會員卡（護照，每月 5 次 95 折、首次送 2 杯飲料）・TAMBURINS、NONFICTION 在 1F・SPAO、8 seconds 在 B2','','신세계백화점 센텀시티점'],
+ ['','','car','Centum City → 西面','地鐵 2 號線約 25 分鐘','mv'],
+ ['19:30','21:00','eat','晚餐：山莊1988（西面）','西面站 6 號出口・17:00–01:30（週五延長到 02:30）・馬鈴薯排骨湯、醒酒湯、煎餅','','부산 부산진구 동천로 97-6'],
+ ['21:00','','stay','住宿：釜山西面皇后飯店','Queens Hotel Seomyeon Busan','','퀸즈호텔 서면']]},
+{d:'2027-01-02',l:'1/2 六',t:'甘川洞、影島與南浦洞',area:'甘川・影島・南浦',
+ warn:`<ul><li>9:00 吃早餐、9:30 就要在甘川洞：西面到甘川洞約 40 分鐘（地鐵 1 號線到土城站再轉小巴或計程車），時間抓寬一點。Flipbook Studio 10:00 才開。</li><li>文件開頭有寫「松島海上纜車」，但時間表沒有排進去。要去的話，南浦→松島計程車約 15 分鐘，纜車 09:00–20:00（Pass 藍色 B 區）。</li><li>18:30 晚餐還沒決定，南浦附近候選見「餐廳」的南浦區。</li></ul>`,
+ it:[['09:00','','eat','飯店早餐',''],
+ ['','','car','西面 → 甘川洞文化村','約 40 分鐘','mv'],
+ ['09:30','11:00','spot','甘川洞文化村','Flipbook Studio 手翻書（Pass 藍色 B 區，10:00–17:00）・買 BUSAN BADA SAND','','감천문화마을'],
+ ['11:00','12:30','eat','午餐：南浦蔘雞湯 或 炸醬麵','南浦蔘雞湯 11:00–21:30；炸醬麵候選：紅油短、玉生館、香港飯店0410','','남포삼계탕'],
+ ['13:00','14:00','spot','ARTE MUSEUM 釜山（影島）','Pass 藍色 B 區','','아르떼뮤지엄 부산'],
+ ['14:00','15:00','eat','影島海景咖啡廳 P.ARK（피아크）','ARTE MUSEUM 旁步行 2 分鐘；備選 Having Moment、Aether','','피아크'],
+ ['15:00','16:00','shop','國際市場棉被一條街（大明寢具／藝珠寢具）','札嘎其站 7 號出口・趕在 17:00 打烊潮前挑好花色、真空壓縮','','국제시장 대명침구'],
+ ['16:00','18:30','shop','BLUE ELEPHANT 眼鏡 ＆ 光復路聖誕樹節','BLUE ELEPHANT 光復路 86・聖誕樹節約 12/4–1/31 17:30–22:30','','블루엘리펀트 광복'],
+ ['18:30','','eat','晚餐','候選見「餐廳」南浦區'],
+ ['','','shop','樂天超市（光復店）採買','排在最後一站，買完零食伴手禮直接搭車回飯店','','롯데마트 광복점'],
+ ['','','stay','住宿：釜山西面皇后飯店','','','퀸즈호텔 서면']]},
+{d:'2027-01-03',l:'1/3 日',t:'田浦香氛巡禮與西面購物',area:'西面・田浦',
+ warn:'今天在西面附近，行程最鬆。SCENTICA 11:00 開門。西面站地下街晚上 9 點多還有店開，麝香葡萄可以晚餐後再買。',
+ it:[['09:30','11:00','eat','田浦早午餐：유어타입 전포직영점','','','유어타입 전포직영점'],
+ ['11:00','13:00','shop','田浦咖啡街 ＆ 香氛巡禮','SCENTICA Jeonpo（11:00–21:00，田浦站 7 號出口）・AVIVERE Company Select Shop（東川路 66）・咖啡街小店見「景點・逛街」','','센티카 전포'],
+ ['13:00','18:30','shop','西面商圈 ＆ 樂天百貨','Olive Young 西面店（10:00–23:00）・西面站地下街買麝香葡萄・伴手禮 Clam Sand／XOCOSILOK・想再去南浦洞也可以','','롯데백화점 부산본점'],
+ ['18:30','20:00','eat','晚餐：흑쇠 서면본점（韓牛烤肉）','西田路10番吉 32-1・15:00–01:00・蒸蛋必點','','흑쇠 서면본점'],
+ ['','','stay','住宿：釜山西面皇后飯店','','','퀸즈호텔 서면']]},
+{d:'2027-01-04',l:'1/4 一',t:'醫美、西面與賦歸',area:'西面・金海機場',
+ warn:`<ul><li>李在模披薩吃<b>西面中央店</b>，跟飯店都在西面，吃完回飯店拿行李很順。西面中央店是釜山排隊人數前五名的店，17:00 去可能要等，營業時間網路上查不到，出發前看 Naver Map。</li><li>Lizon 的 12 月活動價和其他診所比價，見「<a href="#clinic">醫美比價</a>」。</li><li>22:10 起飛，建議 20:00 前到機場辦退稅和託運。西面 → 金海機場：地鐵 2 號線到沙上站轉輕軌約 50 分鐘，或計程車約 30–40 分鐘。</li></ul>`,
+ it:[['11:00','','stay','退房、寄放行李','退房時間 12:00'],
+ ['11:30','13:00','eat','午餐：本粥＆拌飯（본죽&비빔밥）','西面文化路店（西面站 9 號出口）或東川路店，09:30 開・綜合海鮮粥約 ₩12,000','','본죽&비빔밥 서면문화로점'],
+ ['13:00','14:00','shop','西面逛街',''],
+ ['14:00','16:00','spot','LIZON CLINIC 西面店（醫美）','西面站 9 號出口旁（成源醫療大廈 15 樓）・海報價不含 10% 稅・進門前先問：完整價目表、麻醉與探頭是否另計','','리즈온의원 서면점'],
+ ['16:00','17:00','shop','西面捕獲',''],
+ ['17:00','18:30','eat','李在模披薩 西面中央店','부산진구 중앙대로691번길 5（地址來自網友頁面，以 Naver Map 為準）・常排隊','','이재모피자 서면중앙점'],
+ ['18:30','','car','回飯店拿行李 → 金海機場','地鐵 2 號線到沙上站轉輕軌，或計程車','mv'],
+ ['20:00','','fly','到機場：退稅 → 託運 → 安檢','有退稅單的話託運前先辦（見「退稅」）','','김해국제공항'],
+ ['22:10','','fly','回程航班 金海 → 桃園','']]}];
+
+const dayIdx=()=>{const t=today();const i=DAYS.findIndex(x=>x.d===t);return i<0?0:i};
+let curDay=dayIdx();
+function renderDays(){
+ $('#days').innerHTML=DAYS.map((x,i)=>`<button data-i="${i}" class="${i===curDay?'on':''}">${x.l}<small>${x.area}</small></button>`).join('');
+ const D=DAYS[curDay],isToday=D.d===today();
+ const now=new Date(),nm=now.getHours()*60+now.getMinutes();
+ const mins=s=>{if(!s)return -1;const[h,m]=s.split(':');return +h*60+ +m};
+ let nowI=-1;if(isToday)D.it.forEach((r,i)=>{if(mins(r[0])>=0&&mins(r[0])<=nm)nowI=i});
+ $('#dayview').innerHTML=`<div class="dayhead"><h3 style="font-size:22px">${D.l}｜${D.t}</h3><p>${isToday?'今天・':''}${D.area}・<a href="#weather">看天氣</a></p></div>
+ ${D.warn?`<div class="warn">${D.warn}</div>`:''}
+ <ul class="tl">${D.it.map((r,i)=>{const[s,e,k,t,n,mv,q]=r;return `<li class="${mv?'mv':''} ${i===nowI?'now':''}"><div class="tm">${s||'—'}${e&&!mv?`<small>– ${e}</small>`:''}</div><div><div class="tt">${mv?'🚇 ':`<span class="tag ${K[k][1]}">${K[k][0]}</span>`}${t}${mapA(q)}</div>${n?`<div class="nt">${n}</div>`:''}</div></li>`}).join('')}</ul>
+ ${D.tip?`<p class="meta">${D.tip}</p>`:''}`;
+}
+$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curDay=+b.dataset.i;renderDays()});
+
+/* ===== 餐廳 [區域, 店名, 地址, 營業時間, 推薦, 心得/價位, 行程中, 地圖查詢, 參考連結] ===== */
+const F=[
+['海雲台・青沙浦','水邊最高豬肉湯飯 尾浦店（수변최고돼지국밥 미포점）','海雲台尾浦','','豬肉湯飯','','12/31 早餐（二選一）','수변최고돼지국밥 미포점','https://niny.tw/su-byeon/'],
+['海雲台・青沙浦','巨大牛骨湯（거대곰탕）','','','牛骨湯','脆友在跨年推薦串說超爆好吃','12/31 早餐（二選一）','거대곰탕 해운대'],
+['海雲台・青沙浦','海雲台元祖牛肉湯飯（해운대원조소국밥）','海雲台站周邊巷弄','24 小時','濃郁帶微辣的牛肉湯飯，在地老店',''],
+['海雲台・青沙浦','密陽血腸豬肉湯飯 海雲台店（밀양순대돼지국밥 해운대점）','海雲台站 3 號出口步行約 3 分鐘','24 小時','豬肉湯飯、血腸湯飯，湯頭濃郁附一小撮麵線','','','밀양순대돼지국밥 해운대점',th('t.penny/DgR2zhlkgI4')],
+['海雲台・青沙浦','古來思魚糕 海雲台店（고래사어묵 해운대점）','海雲台大路旁','約 09:00–21:30／22:00','現做造型魚糕，可在座位區吃，適合當輕食早餐',''],
+['海雲台・青沙浦','海雲台本家大麥飯（해운대본가보리밥）','海雲台市場附近','約 08:30／09:00 開始','大麥飯、野菜拌菜、大醬湯，口味清爽',''],
+['海雲台・青沙浦','海雲台市場 刀切麵／麵疙瘩（칼국수）','海雲台傳統市場內','','現做手擀麵配鯷魚海鮮高湯，冬天早上很暖',''],
+['海雲台・青沙浦','嫩豆腐煲（순두부찌개）','海雲台元祖嫩豆腐街（海灘大路旁巷弄）','','石鍋香辣嫩豆腐湯配白飯',''],
+['海雲台・青沙浦','鮑魚粥（전복죽）','海雲台周邊海鮮街或粥店（如本粥）','','內臟鮑魚粥，綿密暖胃',''],
+['海雲台・青沙浦','馬山姨母家','부산 해운대구 구남로41번길 8','08:00–23:00','TEL 051-741-5514','','','부산 해운대구 구남로41번길 8','https://feitravel.tw/blog/post/70647753'],
+['海雲台・青沙浦','老虎冰淇淋大福（호랑이젤라떡）','부산 해운대구 달맞이길 62번길 38','12:30–21:30','','只能刷卡，不收現金','','호랑이젤라떡'],
+['海雲台・青沙浦','the名品海鮮湯烤貝殼','부산 해운대구 해운대해변로265번길 10','','海鮮鍋','','','부산 해운대구 해운대해변로265번길 10','https://ginatw.com/busan-haeundae-seafood/'],
+['海雲台・青沙浦','百歲章魚','34 Gunam-ro, Haeundae-gu','24 小時','','','','34 Gunam-ro Haeundae-gu Busan','https://anise.tw/267676'],
+['海雲台・青沙浦','尾浦家','부산 해운대구 달맞이길 62번길 3（近中洞站）','11:00–21:00（15:00–17:00 休息）','','','','부산 해운대구 달맞이길 62번길 3','https://suger25.pixnet.net/blog/post/577567016'],
+['海雲台・青沙浦','해운대다퍼주는집（海鮮鍋）','','10:00–22:00（無固定公休）','海鮮鍋','','','해운대다퍼주는집','https://blog.naver.com/kiki_430/223517118052'],
+['海雲台・青沙浦','해운회관 Haeund Hoegwan（生魚片）','','16:00 開門','鰤魚生魚片，雙人套餐 ₩85,000','沒有一人套餐，要單點','','해운회관',th('shirleymygirl/DgkahY1E1EM')],
+['海雲台・青沙浦','신사 꽃게당（醬蟹）','부산 해운대구 우동 627-1','','醬蟹（小八同款）','','','신사 꽃게당',th('vands.busan.01/DgE05VDmeyq')],
+['海雲台・青沙浦','大海鮑魚粥','','','鮑魚粥','留言說比濟州家好吃','','',th('roolez553/DfzUwI0mHSC')],
+['海雲台・青沙浦','1號貝殼店','','','烤扇貝鍋','','','',th('roolez553/DfzUwI0mHSC')],
+['海雲台・青沙浦','伍班長','','','起司烤肉','','','',th('roolez553/DfzUwI0mHSC')],
+['海雲台・青沙浦','海雲台盲鰻','','','辣炒盲鰻配燒酒','有人吃完脹氣拉肚子','','',th('roolez553/DfSD1t1mMXS')],
+['海雲台・青沙浦','솔솥（釜飯）','부산 해운대구 우동1로20번길 27-10','','牛排鍋飯、泡椒；送養樂多','','','솔솥 해운대',th('vands.busan.01/DgE05VDmeyq')],
+['海雲台・青沙浦','Nomore Pizza','','','玉米蝦仁＋培根馬鈴薯雙拼、雞翅','','','노모어피자 해운대',th('vands.busan.01/DgE05VDmeyq')],
+['海雲台・青沙浦','핵밥 Haekbap（魚餅烏冬）','','','魚餅烏冬、辣炒豬頸肉飯','','','핵밥 해운대',th('vands.busan.01/DgE05VDmeyq')],
+['海雲台・青沙浦','小香燉牛排骨','','','燉牛排骨','','','',th('sheena_1113/DgCuGzOmYc6')],
+['海雲台・青沙浦','海雲台市場 名品糖餅','海雲台市場走到底','','糖餅','好幾人說比其他家都好吃','','',th('house.3311/DfelHxqAWgV')],
+['廣安里・水營','갯벌의조개 광안리점（大王貝殼火鍋）','廣安里','','大王貝殼火鍋兩人份 ₩54,000，清甜或香辣湯頭；可加牛肋排、涮牛肉、活章魚','陽台座位看得到廣安大橋','12/31 晚餐（二選一）','갯벌의조개 광안리점'],
+['廣安里・水營','첨벙 Cheombeong 廣安店（熟成生魚片）','廣安里（田浦也有分店）','','兩人份綜合熟成生魚片，附海苔、醋飯、炸物、辣魚骨湯','人均約 ₩25,000–37,500，在地年輕人愛','12/31 晚餐（二選一）','첨벙 광안리'],
+['廣安里・水營','Isaac Toast 廣安里','廣安里','','韓式吐司早餐','','1/1 早餐（二選一）','이삭토스트 광안리'],
+['廣安里・水營','EGG DROP 廣安里店（에그드랍 광안리점）','廣安里海灘路','約 08:00 開門','奶油歐姆蛋厚吐司三明治','','1/1 早餐（二選一）','에그드랍 광안리점'],
+['廣安里・水營','極東豬肉湯飯 廣安里店（극동돼지국밥）','廣安里海水浴場沿海第一排','08:00–21:00','海景豬肉湯飯，湯頭清爽',''],
+['廣安里・水營','河東蜆仔湯飯（하동재첩국）','近金蓮山站／廣安里海邊巷內','07:00–21:30','韭菜蜆仔湯配小菜，傳統醒酒湯',''],
+['廣安里・水營','首爾蘿蔔塊 廣安店（서울깍두기 광안점）','廣安里海水浴場周邊','24 小時','牛骨雪濃湯、牛膝湯、招牌醃蘿蔔',''],
+['廣安里・水營','83獬豸 廣安里店','廣安里','','豬肉、豬皮、蘿蔔絲泡菜；全程代烤','約 NT$583/人；建議預約或線上候位','','83해치 광안리',th('zhaoyu_0712/Dfb0Le4mQlw')],
+['廣安里・水營','1988 부산한우집','廣安里','','韓牛','景觀好但肉普通又貴，約 NT$1,974/人，「不用再吃」','','',th('ting0920/DgE3kWRlL1M')],
+['廣安里・水營','엄용백 돼지국밥 水營總店','부산 수영구 광안동 76-20','','豬肉湯飯（珉奎、小八同款）','','','엄용백 돼지국밥',th('vands.busan.01/DgE05VDmeyq')],
+['廣安里・水營','安木豬肉湯飯（水營區）','','','豬肉湯飯','首爾聖水分店是米其林推薦','','',th('sheena_1113/DgCuGzOmYc6')],
+['廣安里・水營','真豬肉湯飯（廣安里）','','','豬肉湯飯','','','',th('sheena_1113/DgCuGzOmYc6')],
+['廣安里・水營','烤肉的男子','廣安里','','豬肉烤肉','肥瘦剛好沒豬臭，NT$622/人'],
+['廣安里・水營','熟成道 Sukseongdo 廣安里（烤肉）','廣安里','','熟成烤肉','','','숙성도 광안리'],
+['廣安里・水營','Hwangso Haemultang（海鮮鍋）','廣安海邊路 2 樓','','花蟹、扇貝、鮮蝦、魷魚海鮮鍋，可調辣度；可加活章魚',''],
+['西面・田浦','山莊1988（산장1988）','부산 부산진구 동천로 97-6（西面站 6 號出口）','17:00–01:30（週五、六到 02:30）','馬鈴薯排骨湯、醒酒湯、煎餅','','1/1 晚餐','부산 부산진구 동천로 97-6','https://feitravel.tw/blog/post/71547874'],
+['西面・田浦','흑쇠 서면본점（韓牛烤肉）','부산진구 서전로10번길 32-1 1층（近西面站）','15:00–01:00','韓牛、蒸蛋','可一人用餐，店員親切（店家自己經營脆）','1/3 晚餐','흑쇠 서면본점',th('beef.seomyeon/Df_ZT12H_WJ')],
+['西面・田浦','本粥＆拌飯 西面文化路店（본죽&비빔밥）','서면문화로 9, 2F（西面站 9 號出口左前方）','09:30 開','綜合海鮮粥約 ₩12,000，有中文菜單','很多醫美診所在這一側','1/4 午餐（二選一）','본죽&비빔밥 서면문화로점'],
+['西面・田浦','本粥＆拌飯 釜山西面店','동천로 74, 2F（田浦咖啡街／西面站 2、4、6 號出口）','09:30 開','綜合海鮮粥','診所在東川路這邊選這間','1/4 午餐（二選一）','본죽&비빔밥 부산서면점'],
+['西面・田浦','유어타입 전포직영점（早午餐）','田浦','','早午餐','','1/3 早午餐','유어타입 전포직영점'],
+['西面・田浦','善良的豬（착한돼지 西面店）','西面','12:00–21:30','平價烤肉吃到飽','','','착한돼지 서면점','https://tw.sports.yahoo.com/news/%E9%9F%93%E5%9C%8B%E7%BE%8E%E9%A3%9F-%E9%87%9C%E5%B1%B1%E5%96%84%E8%89%AF%E7%9A%84%E8%B1%AC%E8%A5%BF%E9%9D%A2%E5%BA%97-%E8%B6%85%E5%B9%B3%E5%83%B9%E7%83%A4%E8%82%89%E5%90%83%E5%88%B0%E9%A3%BD-103056100.html'],
+['西面・田浦','Shake Shack 漢堡（西面）','西面','11:00–23:00','漢堡','新世界 Centum 1F 也有','','쉐이크쉑 서면','https://jryen.com/blog/post/shake-shack'],
+['西面・田浦','機張手工刀削麵','西面','','手工刀削麵','','','기장손칼국수 서면','https://www.bigfang.tw/blog/post/busan-jizhang-noodle'],
+['西面・田浦','松亭三代豬肉湯飯（송정3대국밥）','釜山鎮區西面路68號街33','24 小時','豬肉湯飯','','','송정3대국밥 서면',th('roolez553/DfzUwI0mHSC')],
+['西面・田浦','EGG DROP 西面店','釜山鎮區釜田路66號街12','08:00–21:00','奶油歐姆蛋吐司','','','에그드랍 서면점','https://eggdrop.co.kr/'],
+['西面・田浦','河蓮庭嫩豆腐鍋','釜山鎮區西面路68號街35','11:00–20:00，週日公休','嫩豆腐鍋，一鍋約 ₩6,000','','','하연정 순두부 서면'],
+['西面・田浦','西面辣炒年糕一條街','釜山鎮區釜田2洞242-7','依店家','辣炒年糕','','','서면 떡볶이 골목'],
+['西面・田浦','水邊最高豬肉湯飯 樂天店（수변최고돼지국밥 롯데점）','부산 부산진구 가야대로 772 9층','10:30–20:30（20:00 最後點餐）','豬頸肉湯飯 ₩13,000、豬肉血腸湯飯 ₩10,000','','','수변최고돼지국밥 롯데점','https://debbiechien.com/subyeon-choego-dwaeji-gukbap/'],
+['西面・田浦','世峰村馬鈴薯排骨湯 西面店（누리마을감자탕）','부산 부산진구 중앙대로 675 1층','24 小時（週日到 22:00）','馬鈴薯排骨湯','','','누리마을감자탕 서면점','https://windko.tw/busan-nurimaeul/'],
+['西面・田浦','好好脊骨土豆湯（호호감자탕）','41 Jungang-daero 691beon-gil','24 小時','馬鈴薯排骨湯','','','호호감자탕 서면','https://feitravel.tw/blog/post/71298406'],
+['西面・田浦','味贊王鹽烤肉 西面店','西面樂天百貨旁小巷（海雲台也有分店）','','3.5 公分厚切熟成五花，專人代烤','被最多篇列為釜山必吃；海雲台店有人排了一個多小時','','맛찬들왕소금구이 서면점',th('yajing_1103/DfzHam6ky9e')],
+['西面・田浦','青春烤腸','西面','','小腸、大腸','3 人約 NT$648/人，「絕對回訪」','','',th('ting0920/DgE3kWRlL1M')],
+['西面・田浦','老宅邸熟成烤肉','西面','','豬肩肉','一人可吃但要點滿 3 萬韓元，可先線上抽號；副食不必點','','',th('darren_05_31/DfxFjiLn2iC')],
+['西面・田浦','돼지나무 사랑걸렸네 西面本店（大蔥豬橫膈膜）','부산 부산진구 중앙대로756번길 16 1층','','大蔥豬橫膈膜、明太子醬、地瓜配冰淇淋（常賣完）','週末不能線上預約，現場抽號等了一個多小時','','돼지나무 사랑걸렸네 서면본점',th('swetyangela/DfzB8iZksIl')],
+['西面・田浦','불티 Bulti（豬肋排）','부산 부산진구 전포대로 264-1 1층（田浦）','','原味、醃醬豬肋排、冷麵；桌邊雞蛋捲免費','不用排隊、全程代烤','','불티 전포',th('nemo_foodaily/Df69279CVOT')],
+['西面・田浦','西面9號韓牛','西面','','1++ 韓牛、韓豬','有中文小編可預約；12 月晚上 9 點後入場 88 折（店家貼文）','','',th('no9hanwoo/DgNIMbiEmv8')],
+['西面・田浦','곱테랑 Gobterang（韓牛牛腸）','부산진구 중앙대로 680번가길 55-18','到凌晨 2:00','100% 韓牛牛腸、哆啦A夢造型炒飯','','','곱테랑 서면',th('jas.daily.tw/DgKK6AIkdGp')],
+['西面・田浦','개미집 螞蟻家辣炒章魚','西面（海雲台等也有分店）','','辣炒章魚','','','개미집 서면',th('roolez553/DfzUwI0mHSC')],
+['西面・田浦','釜田市場豬肉湯飯一條街','釜田市場','','豬肉湯飯','','','부전시장 돼지국밥',th('roolez553/DfzUwI0mHSC')],
+['西面・田浦','濟州家鮑魚粥','西面站 7 號出口，樂天百貨對面','08:00–21:00','鮑魚粥、白帶魚','','','제주가 서면',th('yawen8628/DgRUAM6khUV')],
+['西面・田浦','한끼맛있다 西面店（義大利麵）','170-31 Bujeon-dong（田浦站 7 號出口步行約 6 分）','11:30–22:00','海鮮醬義大利麵（200 多台幣）、玫瑰醬、白醬、奶油蟹燉飯','用餐時段建議預約','','한끼맛있다 서면점',th('2n3dholiday/DgKZL02E7TS')],
+['西面・田浦','西面魚板飯捲','西面地鐵 2、4 號出口','','辣魚板 2,000、原味魚板 1,500、飯捲；原湯好喝','','','',th('christy._.py/DgPFEJHEuhV')],
+['西面・田浦','Cor Pasta Bar','西面','','義大利麵（晚餐）','','','',th('megan225j/DgIFiIVDat-')],
+['西面・田浦','李在模披薩 西面中央店（이재모피자 서면중앙점）','부산진구 중앙대로691번길 5（網友頁面，以 Naver Map 為準）','網路查不到，出發前確認','起司披薩','釜山排隊人數前五名的店','1/4 晚餐','이재모피자 서면중앙점'],
+['南浦・札嘎其','李在模披薩 本店（이재모피자）','부산 중구 광복중앙로 31','10:00–21:10（20:30 最後點餐，週日公休）','起司披薩','常大排長龍，可能提早收；TEL 051-255-9494','','이재모피자 본점'],
+['南浦・札嘎其','南浦蔘雞湯','釜山廣域市中區南浦洞南浦街16-1','11:00–21:30','蔘雞湯','','1/2 午餐（二選一）','남포삼계탕','https://goo.gl/maps/HYNvnHk3dUb3vSkn6'],
+['南浦・札嘎其','紅油短中華料理（홍유단）','부산광역시 중구 구덕로34번길 5 2층','11:00–22:00','炸醬麵、海鮮炒碼麵、脆皮一品糖醋肉','','1/2 午餐炸醬麵候選','부산 중구 구덕로34번길 5','https://judyer.com/chinesef/'],
+['南浦・札嘎其','玉生館（옥생관 中華料理）','부산 중구 대청로 66（文件另一處寫富平洞1街2-25）','11:30–21:00','炸醬麵、炒碼麵、糖醋肉','排隊半小時，味道中規中矩','1/2 午餐炸醬麵候選','옥생관',th('chrislinna/DgKaeZBE6B5')],
+['南浦・札嘎其','香港飯店0410 南浦洞店（홍콩반점0410）','7-2 Nampo-gil, Jung-gu','11:00–21:00','炸醬麵、糖醋肉','','1/2 午餐炸醬麵候選','홍콩반점0410 남포','https://kuokuo.tw/busan-dim-sum/'],
+['南浦・札嘎其','萬里香（中華料理）','中區忠壯大路9番街9-1','','中華料理','','','만리향 부산',th('chrislinna/DgKaeZBE6B5')],
+['南浦・札嘎其','山青豬肉湯飯','18 Daecheong-ro 134beon-gil, Jung-gu','08:00–20:00','豬肉湯飯','','','18 Daecheong-ro 134beon-gil Busan','https://enentwkrtv.pixnet.net/blog/post/343524234'],
+['南浦・札嘎其','漢陽大王血腸豬肉湯飯','20-1 Haegwan-ro, Jung-gu','08:00–21:00','血腸豬肉湯飯','','','20-1 Haegwan-ro Jung-gu Busan','https://travel98.com/article/93772'],
+['南浦・札嘎其','豆田裡','9 Gwangbokjungang-ro, Jung-gu','10:30–21:00','豆腐料理','','','9 Gwangbokjungang-ro Busan','https://jackla39.pixnet.net/blog/post/574618520'],
+['南浦・札嘎其','海豚豆腐鍋','南浦','','嫩豆腐鍋','','','','https://judyer.com/bstofu/'],
+['南浦・札嘎其','巨人炸雞','中區中區路47號街34','12:00–20:45（14:30–15:00 休息，週日公休）','炸雞','','','거인통닭','https://goo.gl/maps/hP8HJjcyuBzS9FPr7'],
+['南浦・札嘎其','城一家鰻魚','中區大橋路103','11:00–23:00','鰻魚','','','','https://goo.gl/maps/YPyAtAGah3QmGr4p9'],
+['南浦・札嘎其','老奶奶生魚片麵','中區南浦路 25-3','09:00–23:00','生魚片冷麵','','','','https://goo.gl/maps/gKMazZHDiLvLMRBY8'],
+['南浦・札嘎其','錦浦渡口元祖石蟹湯（금포나루원조돌게탕）','부산 중구 광복로97번안길 11','16:00–01:00（週日公休）','石蟹湯','','','금포나루원조돌게탕','https://feitravel.tw/blog/post/70661292'],
+['南浦・札嘎其','五福海帶湯（오복미역）','부산 중구 구덕로34번길 4','08:00–22:00','海帶湯','','','오복미역 남포','https://windko.tw/nampo-obok/'],
+['南浦・札嘎其','南浦雪濃湯（남포설렁탕）','부산 중구 구덕로34번길 5 1층','24 小時','雪濃湯','','','남포설렁탕','https://lizzzstyle.tw/nampo-seolleongtang/'],
+['南浦・札嘎其','꾸석지돌판한우（南浦洞韓牛）','부산 중구 보수대로 28','','韓牛（店員代烤）','幾乎都是本地人','','꾸석지돌판한우',th('vands.busan.01/DgE05VDmeyq')],
+['南浦・札嘎其','富平洞海鮮店','부평동1가 35-47','','鮭魚生魚片、海鮮火鍋','四人人均台幣 400 出頭','','부산 중구 부평동1가 35-47',th('dr.evers_busan01/Df8tiNLiStA')],
+['南浦・札嘎其','明星一隻雞','南浦','','一隻雞','排隊久，有固定公休日','','',th('megan225j/DgIFiIVDat-')],
+['南浦・札嘎其','二代天地炸雞','南浦','','醬油口味（不辣，長輩愛）','','','',th('house.3311/DfelHxqAWgV')],
+['南浦・札嘎其','札嘎其市場','札嘎其站','','現撈海鮮','','','자갈치시장',th('roolez553/DfzUwI0mHSC')],
+['南浦・札嘎其','其他南浦美食','南浦一帶','','南浦雪濃湯、南浦豬腳街、富平罐頭市場韭菜煎餅、烤牛腸一條街、烤肉一條街','','','',th('roolez553/DfzUwI0mHSC')],
+['影島','影島大橋人蔘雞（영도다리삼계탕）','부산 영도구 태종로 70（대교동1가 150-3）','10:00–21:00','人蔘雞湯，骨肉分離、有中文菜單','蔥花底下藏著鮑魚','','영도다리삼계탕',th('rita____1217/DfgeTsfj29D')],
+['松島','松島1913','부산 서구 등대로 11','','雙層烤貝、黑毛豬、海鮮拉麵','店面寬敞、氣氛熱鬧','','송도1913'],
+['松島','照貝大橋（조개대교）','부산 서구 암남공원로 39 풍림아이원 상가1층','','海鮮、烤貝','','','조개대교 송도','https://naver.me/FSv8zaKz'],
+['松島','梨花園（이화원）','부산광역시 서구 암남공원로 28','','乾炸醬麵、三鮮炒碼麵、糖醋肉、蝦仁炒飯',''],
+['松島','賽馬場石鍋炸醬麵（경마장돌짜장）','Amnamgongwon-ro 1, 3F, Seo-gu','','石鍋炸醬麵、石鍋炒碼麵、糖醋肉','海景韓式中華','','경마장돌짜장'],
+['松島','海底貝殼王國（바닷속조개왕국）','부산 서구 송도해변로 147-1','11:00–24:00','烤貝','','','바닷속조개왕국','https://naver.me/Gq84VWjF'],
+['松島','松島海鮮一條街','松島海水浴場一帶','','海鮮與烤貝',''],
+['機張','龍宮海鮮炸醬麵（용궁해물쟁반짜장）','機張海岸路 208（Skyline Luge 出口對面）','10:30 後營業','大盤海鮮炸醬麵、辣海鮮炒碼麵、糖醋肉','有中文店員、出餐快','1/1 午餐（二選一）','용궁해물쟁반짜장'],
+['機張','百年土種參雞湯 釜山店（백년토종삼계탕 부산점）','滑車往樂天 Outlet 方向，步行約 10 分','10:30 開始','土種參雞湯 ₩17,000 起、紫蘇 ₩19,000、鮑魚 ₩22,000','湯頭清甜不辣，中午通常不用久候','1/1 午餐（二選一）','백년토종삼계탕 부산점'],
+['機張','Pungwonjang 鄉村飯桌家（풍원장 시골밥상집）','距滑車步行約 5–8 分','','韓式家常定食（烤豬肉或鮑魚套餐約 ₩25,000），附醬蟹、醬蝦、炸魚和十多種小菜','同桌必須點同一種主餐','','풍원장 시골밥상집'],
+['甜點・咖啡','青沙浦海景咖啡廳','青沙浦','','海景咖啡','','12/31 下午','청사포 카페'],
+['甜點・咖啡','ClamSand Busan（貝殼夾心餅，青沙浦）','天空膠囊列車青沙浦站走 1 分鐘','','濃巧克力口味（一天 10 盒），建議上午去','','12/31 下午順路','클램샌드부산',th('grinabom/DfwyQFEmLaw')],
+['甜點・咖啡','P.ARK（피아크）影島','ARTE MUSEUM 旁步行 2 分鐘','','超大型海景咖啡廳，座位多幾乎不用排隊','','1/2 下午','피아크'],
+['甜點・咖啡','Having Moment（해빙모먼트）影島','白淺灘文化村入口','','黑芝麻拿鐵、司康；大片落地窗看海','','','해빙모먼트','https://couplehuang.com/having-moment/'],
+['甜點・咖啡','Aether（에테르）影島','白淺灘海邊第一排','','多層樓海景','','','에테르 영도'],
+['甜點・咖啡','Off On（法式吐司、早午餐）','海雲台區佑洞 517-12','','法式吐司','','','오프온 해운대',th('jia.jiaaa_/DghOMR4EtFv')],
+['甜點・咖啡','ovone 오브원（蛋糕）','海雲台','12:00–18:00（通常三四小時賣完）','蛋糕','準時到可坐海景窗邊','','오브원 해운대',th('_shanchun/DghD8dmka1y')],
+['甜點・咖啡','自然島鹽麵包（尾浦）','海雲台尾浦','','鹽麵包','','','자연도소금빵 해운대',th('sheena_1113/DgCuGzOmYc6')],
+['甜點・咖啡','Diart coffee（青沙浦）','青沙浦','','咖啡、番茄羅勒冰淇淋、小熊奶油蛋糕','','','디아트 청사포',th('sheena_1113/DgCuGzOmYc6')],
+['甜點・咖啡','Waveon Coffee・膠囊列車咖啡','海雲台','','','','','',th('roolez553/DfzUwI0mHSC')],
+['甜點・咖啡','Raw & Sweet','海雲台','','可麗露、費南雪','','','',th('jkpics2018/DWTOaW2FA2p')],
+['甜點・咖啡','All Sunday 貝果','西面','','無花果＋奶油抹醬（甜口味）','當地人大排長龍','','올선데이 서면',th('yajing_1103/DfzHam6ky9e')],
+['甜點・咖啡','Cafe Haian','西面','','小熊蛋糕','','','',th('megan225j/DgIFiIVDat-')],
+['甜點・咖啡','Oh!Crepe 法式可麗餅','西面（海雲台也有）','','可麗餅','','','',th('yajing_1103/DfzHam6ky9e')],
+['甜點・咖啡','糯米糖餅 Gyeonghwa Chapssal Hotteok','釜田市場','','起司糯米糖餅（現做約 5 分鐘）','當地人排隊不斷，比 BIFF 便宜；市場內豬肉漢堡排也很推','','부전시장 찹쌀호떡',th('aa122969/DgNGC4OlMct')],
+['甜點・咖啡','西面站地下街 麝香葡萄','西面站地下街 10 號出口附近','晚上 9 點多還有開','一串 3,000（11 月）；12 月回報一串 6,000','釜田市場、西面 15 號出口外市場更便宜','1/3 下午','',th('windko.tw/DfdljXlEk9k')],
+['甜點・咖啡','Once a scenery 咖啡廳（田浦）','田浦','','','有人說很雷','','',th('sheena_1113/DgCuGzOmYc6')],
+['甜點・咖啡','FM Coffee House','田浦咖啡街','','水果派','','','FM커피하우스 전포'],
+['甜點・咖啡','Vintage 38','田浦咖啡街','','水果派，復古風裝潢','','','빈티지38 전포','https://creatrip.com/spot/11313'],
+['甜點・咖啡','DUPLIT 廣安店（水果蛋糕）','부산 수영구 광남로 195-6 1층, 2층','10:00 開門','草莓蛋糕','','','듀플릿 광안점',th('kimsol_k/DgKX_qVEmEy')],
+['甜點・咖啡','Le Feuille 麵包店／working holiday／Caffeine charger','廣安里','','','','','',th('sheena_1113/DgCuGzOmYc6')],
+['甜點・咖啡','Forest 1 Green（포레스트원_그린）','237 Gwanganhaebyeon-ro, Suyeong-gu','週一至四、日 10:00–23:30；週五、六 09:30–00:30','廣安里海景咖啡','','','포레스트원 그린'],
+['甜點・咖啡','廣安里海景咖啡（HOLLYS／Starbucks／Coffee Smith）','廣安里海灘路旁','多數 07:30–08:00 開','咖啡、三明治、貝果，落地窗看廣安大橋',''],
+['甜點・咖啡','BIFF 廣場黑糖堅果糖餅','南浦 BIFF 廣場','','黑糖堅果糖餅（約台幣 55 元）','李昇基吃的是黃色招牌，網友說紅色招牌比較好吃','','BIFF광장 씨앗호떡',th('yajing_1103/DfzHam6ky9e')]];
+let fcat='全部';
+function renderFood(){
+ const cats=['全部','行程中',...new Set(F.map(r=>r[0]))];
+ $('#ff').innerHTML=cats.map(c=>`<button class="${c===fcat?'on':''}">${c}</button>`).join('');
+ const q=$('#fq').value.trim().toLowerCase();
+ const L=F.filter(r=>(fcat==='全部'||(fcat==='行程中'?r[6]:r[0]===fcat))&&(!q||r.slice(0,7).join(' ').toLowerCase().includes(q)));
+ if(fcat==='行程中')L.sort((a,b)=>DAYS.findIndex(d=>a[6].startsWith(d.l.split(' ')[0]))-DAYS.findIndex(d=>b[6].startsWith(d.l.split(' ')[0])));
+ $('#flist').innerHTML=L.map(r=>`<div class="card"><div class="meta">${r[0]}${r[6]?` <span class="tag eat">行程中・${r[6]}</span>`:''}</div><h3>${r[1]}</h3><div>${mapA(r[7]||r[1].replace(/（.*?）/g,'')+' 부산').trim()}</div>${r[4]?`<p style="margin:6px 0">${r[4]}</p>`:''}${r[2]?`<div class="meta">📍 ${r[2]}</div>`:''}${r[3]?`<div class="meta">🕒 ${r[3]}</div>`:''}${r[5]?`<p class="cm">${r[5]}</p>`:''}${r[8]?`<div class="src"><a href="${r[8]}" target="_blank" rel="noopener">${r[8].includes('threads.com')?'Threads 原貼文':'參考文章'} ↗</a></div>`:''}</div>`).join('')||'<p class="meta">找不到符合的餐廳。</p>';
+}
+$('#ff').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fcat=b.textContent;renderFood()});
+$('#fq').addEventListener('input',renderFood);
+
+/* ===== 景點・逛街 ===== */
+const PA=[['釜山樂天世界 🔥','機張','49,000',''],['Skyline Luge 釜山 🔥','機張','34,000','12/31–1/4 都有營業'],['Busan X the SKY 🔥','海雲台','29,000',''],['Spa Land Centum City 汗蒸幕 🔥','海雲台','26,000','9:00–22:00，限 4 小時，可寄放行李'],['ClubD Oasis 汗蒸幕水上樂園 🔥','海雲台','33,000','10:00–21:00，限 4 小時'],['衝浪者 松亭店','海雲台','30,000',''],['Hotel Aqua Palace Spa & Sauna','廣安里','30,000','24 小時，限 4 小時；有觀景區可看外面的表演'],['大榮跆拳道（需預約）','廣安里','50,000',''],['釜山鑽石灣遊艇（需預約）','廣安里','30,000',''],['釜山觀光旅遊巴士 🔥','釜山站','20,000',''],['衝浪者 多大浦店','多大浦','35,000','']];
+const PB=[['機張九頭山竹林','機張','8,000',''],['釜山 Brick Campus','機張','15,000',''],['國立釜山科學館','機張','4,000',''],['海雲台海岸列車 🔥','海雲台','16,000',''],['Museum 1','海雲台','18,000',''],['海雲台 HAEON 韓服租借','海雲台','25,000',''],['Hillspa 汗蒸幕','海雲台','19,000','24 小時，限 4 小時，可寄放行李'],['釜山塔 🔥','南浦洞','12,000','10:00–22:00'],['釜山電影體驗博物館','南浦洞','10,000',''],['Flipbook Studio 手翻書 🔥','甘川洞','15,000','用 Pass×2 做一本，多一本要補錢；10:00–17:00，每月第 2、4 個週三休（雨天也可能休）'],['甘川浪漫韓服 🔥','甘川洞','12,000',''],['ibgogage 韓服／制服體驗 🔥','甘川洞','12,000',''],['哲秀與英熙韓服租借 🔥','甘川洞','12,000',''],['松島海上纜車 🔥','松島','24,000','09:00–20:00'],['松島龍宮雲橋','松島','1,000',''],['松島雷射槍競技場','松島','18,000',''],['Arte Museum 釜山 🔥','影島','25,000',''],['國立海洋博物館 4D 影像館','影島','5,000',''],['太宗台 Danubi 列車','影島','4,000',''],['Running Man 體驗館','西面','19,000',''],['DiAegg 密室逃脫（需預約）','西面','23,000',''],['Samjeong Tower 雷射槍競技場','西面','14,000',''],['洛東江生態遊船（需預約）','下端洞','7,000','']];
+const ptab=a=>`<div class="scroll"><table><thead><tr><th>景點</th><th>地區</th><th class="n">原價 ₩</th><th>備註</th></tr></thead><tbody>${a.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div>`;
+const S=[
+{c:'百貨・Outlet',n:'新世界百貨 Centum City（推薦 B1、B2）・⚠️ 1/1 可能休館',d:'1/1',q:'신세계백화점 센텀시티점',
+ f:[['先做','一到百貨先去 <b>3F 外國人服務中心</b>（兩館 3F 連結處）辦折扣會員卡：護照即可，每月 5 次額外 95 折、首次辦卡送 2 杯飲料'],['B2','韓國年輕潮牌 Hyper Ground：<b>SPAO（含 SPAO KIDS）</b>、<b>8 seconds</b>（依現場在 B2 連通道或 Mall 區）、Mardi Mercredi、emis、Marithé François Girbaud、thisisneverthat、ABC-Mart、COVERNAT'],['B1','美食街、Gentle Monster、三進魚板、Cafe Layered 司康、伴手禮與生鮮超市'],['1F','<b>TAMBURINS</b>、<b>NONFICTION</b>、雪花秀、HERA、Chanel、Hermès、Goyard、miu miu、Patagonia、Shake Shack、SPA LAND 汗蒸幕入口'],['2F','精品腕錶、珠寶'],['3F','<b>外國人服務中心、退稅櫃台</b>、女鞋與當代時裝'],['4F','室內溜冰場、ROH SEOUL、GROVE 等韓系設計師女裝'],['5–6F','男裝、兒童、高爾夫、新世界藝廊'],['7–8F','家具家飾、家電、CGV 電影院'],['9F','ZOORAJI 恐龍主題公園（免費戶外區）、餐廳街'],['Mall 棟 B1','新世界免稅店釜山店、教保文庫'],['Mall 棟 B2','SPAO KIDS、LEGO、ABC-Mart、Chicor 彩妝'],['Mall 棟 1–2F','Nike、Adidas、Snow Peak、Patagonia、Discovery、National Geographic、DOD、Salomon、EiDER、NB、Puma、鬼塚虎'],['Mall 棟 3–6F','Casamia 家居、4F Famille Station 餐廳街、KidZania']],
+ note:'從百貨 B2、1F 或 4F 連通道走過去 Mall 棟（指標寫「몰」或「Mall」）。'},
+{c:'百貨・Outlet',n:'樂天 Premium Outlet 東釜山',d:'1/1',q:'롯데프리미엄아울렛 동부산점',
+ f:[['Outlet 1F','Gucci、Bottega Veneta、Balenciaga、Saint Laurent、Burberry、Coach、Fendi、Moncler、Polo Ralph Lauren；Nike、Adidas、New Balance、Under Armour、Converse 大型折扣店；噴泉廣場、遊客中心、<b>退稅櫃台</b>、行李寄放'],['Outlet 2F','The North Face、mont-bell、Snow Peak、Columbia、Discovery、National Geographic、SKECHERS、高爾夫與男女裝'],['Outlet 3F','餐廳街、兒童遊樂設施'],['Outlet 4F','55 公尺希臘燈塔展望台、泰迪熊博物館'],['Mall 1F','SATUR、EMIS、Marithé François Girbaud、Covernat、Musinsa Standard、ADLV、What it isn’t、Wacky WiLLy、Lee、Life Work、DEUS EX MACHINA；8 seconds、SPAO、ZARA、UNIQLO、Converse、Crocs、Apple'],['Mall 2F','HAGO:HAUS、LOEUVRE、LOOKAST、CITYBREEZE、RAIVE、RE RHEE、My Shell；<b>樂天超市（Lotte Mart 東釜山店）</b>零食、海苔、泡麵伴手禮'],['Mall 3F','美食街、LOV COFFEE、貢茶、樂天電影院、DALKI 草莓兒童樂園']],
+ note:'Outlet 區是戶外聖托里尼風迴廊（過季折扣），Mall 區是室內（多為正價）。脆友：先在 Klook 領樂天 Premium Outlets 券，到 Olive Young 出示 QR 拿貝果脆片。'},
+{c:'百貨・Outlet',n:'西面樂天百貨＋樂天免稅店',d:'1/3',q:'롯데백화점 부산본점',
+ f:[['營業','10:30–19:30'],['2F','Matin Kim、8 Seconds、Lululemon、鱷魚、Maxmara、Theory 等輕奢女裝'],['5F','始祖鳥、Covernat、Kodak、Champion、北面、Discovery、National Geographic'],['6F','童裝、玩具'],['7F','Kirsh、Marithé、KANGOL、depound、PLAC（韓國本土潮牌）'],['7–8F 免稅店','美元標價；要從 1F 搭電梯上去，手扶梯不能直達。MF 樓有 Longchamp、Balenciaga、FENDI、LOEWE']],note:''},
+{c:'香氛',n:'香氛品牌一覽',d:'',q:'',
+ f:[['SCENTICA Jeonpo','釜山在地香氛品牌，有田浦專屬香 BRUTEA 12、廣安里限定香；買 15ml 送小皮革包。田浦站 7 號出口（田浦大路 199 號街 12 1F），11:00–21:00'],['TAMBURINS','Gentle Monster 同集團，推薦試聞 CHAMO、LALE。新世界 Centum 1F，10:30–20:00／20:30'],['HETRAS 海雲台店','高 CP 值質感香氛，大容量擴香、噴霧、洗沐、護手霜。海雲台站 5 號出口（龜南路 42）。脆友：粉色款最多人推，護手霜買滿 5 條一條 7,000，買兩樣九折還能退稅'],['NONFICTION','簡約中性風香水、護手霜，適合交換禮物。新世界 Centum 1F'],['AMORE BUSAN','愛茉莉太平洋旗艦體驗店，旅行組與限定商品。海雲台站 5 號出口（龜南路 36），11:00–22:00']],note:''},
+{c:'西面・田浦',n:'西面・田浦逛街',d:'1/3、1/4',q:'서면 지하상가',
+ f:[['西面地下街','Minx 四件約台幣 1,000；13 號出口附近，14:30 後開的店比較多；★新增 有一家皮件小物店老闆會講中文台語、給台灣人折扣'],['田浦 7 號出口服飾街','便宜好買可退稅，注意產地'],['WANNABE 西面店','釜田洞 222-1，款式多價格便宜，斜對面可用退稅機；也有人說質料普通'],['田浦品牌店','MARITHÉ（전포대로 209번길 15）、What it isn’t（209번길 26）、STAND OIL（209번길 39-7）、MUSINSA STANDARD 西面店（중앙대로 694）、ÅLAND 西面店（동천로 92，NC 百貨 1F）'],['順路逛','西面樂天百貨（Gentle Monster、Matin Kim、A.P.C.、Beaker）→ Musinsa Standard → Avivere → LUFT → Bracket Table → 田浦站'],['AVIVERE Company','韓國設計選品店：居家、餐具、香氛、配件。田浦站 5 號出口／西面站 2 號出口（東川路 66）'],['Olive Young 西面店','西面站 2 號出口（中央大路 704-1），10:00–23:00'],['MovingPhoto','免費拍照店，24 小時；手翻書 ₩8,000、報紙照 1+1 ₩7,000（서전로68번길 52 1층）']],note:''},
+{c:'西面・田浦',n:'田浦咖啡街',d:'1/3',q:'전포카페거리',
+ f:[['小店','Little Planet（리틀플래닛）行李飄帶・Love Actually（三麗鷗選物店）・Butter 버터샵 서면문화로점・Crash 商店（牛角麵包）'],['咖啡','FM Coffee House（水果派）・Vintage 38（水果派，復古風）'],['早午餐','유어타입 전포직영점']],note:''},
+{c:'南浦・札嘎其',n:'南浦洞光復路商圈',d:'1/2',q:'광복로',
+ f:[['品牌','KAKAO FRIENDS、OLIVE YOUNG（釜山最大，四層樓）、ARTBOX、8seconds'],['服飾','SPAO 南浦店、MIXXO、8SECONDS 釜山光復店、WONDER PLACE、Wacky WiLLy 旗艦店、CINE SHOP、GENERAL IDEA（樂天光復店 Aqua Mall 2F）、WHO.A.U、TOP10、Kodak、EPT、ADERERROR（광복로 55）'],['BLUE ELEPHANT','韓國熱門眼鏡、太陽眼鏡，平價 Gentle Monster 質感。南浦站 1／3 號出口（光復路 86）'],['樂天百貨光復店','1F HAGO:HAUS（韓國潮牌）、B1 樂天超市買伴手禮'],['Hanaro 農協超市','札嘎其 10 號出口（BIFF 對面），水果、人蔘、醬料；裡面有大創，可退稅'],['MONEYPLANET 換錢','光復路 39-1（札嘎其 7 號／南浦 1 號出口步行 5 分），週一至六 09:00–20:00、週日 09:00–18:00']],note:''},
+{c:'南浦・札嘎其',n:'國際市場棉被一條街',d:'1/2',q:'국제시장 이불',
+ f:[['藝珠寢具（예주이불）','國際市場老店，부산 중구 창선동2가 24-2；款式多。札嘎其站 7 號出口步行約 300 公尺，路口是 한일사약국'],['大明寢具（대명침구）','부산 중구 국제시장2길 25；價格親民，會真空壓縮綁繩，可送飯店，寄台灣約 3 天'],['京信寢具（경신침구）','最有名但價格貴（四季被 75,000–80,000）'],['永一寢具（영일침구）','比韓日款式多一點，價格差不多；四季被一條 65,000'],['天夜寢具','★新增 單人冬被 68,000，可收台幣'],['買前注意','很多店把混紡說成 100% 天絲，先看洗標成分']],
+ note:'參考：<a href="https://www.dcard.tw/f/korea_travel/p/261706764">Dcard 釜山棉被攻略</a>'},
+{c:'南浦・札嘎其',n:'南浦藥局・美妝',d:'1/2',q:'국제약국 남포',
+ f:[['國際藥局','중구로 22 1층；PDRN、眼藥水、藍色熊貓霜（8,000–1 萬）、痠痛滾輪；消費 75 萬送 4 條 PDRN 唇膏'],['溫藥局 Nampo On','送糖果、面膜，可抽獎；隔壁就是 Olive Young'],['彩虹藥局','免費行李寄放、休息區、退稅'],['新釜山藥局','褪黑素 2mg、5mg'],['Olive Young 南浦店','釜山最大的 Olive Young，新開的四層樓']],note:''},
+{c:'海雲台',n:'海雲台購物・美妝',d:'12/31',q:'해운대 구남로',
+ f:[['HETRAS','見「香氛」'],['AMORE BUSAN','見「香氛」'],['EPT 海雲台店（鞋）','中洞 1383-10（海雲台站 3 號出口附近），滿 10 萬有抽獎；隔壁就是 HETRAS'],['Olive Young 海雲台總店','27 Gunam-ro；消費滿 6 萬出示 Busan Visit Pass 送旅行盥洗包（約 10 間分店可換）']],note:''},
+{c:'伴手禮',n:'伴手禮清單',d:'',q:'',
+ f:[['麝香葡萄','西面站地下街販售（<a href="https://windko.tw/seomyeon-shine-muscat/">參考</a>）'],['Clam Sand Busan（클램샌드부산）','熱門貝殼夾心餅乾，青沙浦'],['BUSAN BADA SAND','甘川洞文化村分店的海洋夾心餅乾（脆友評價兩極）'],['XOCOSILOK','韓國人氣夾心餅乾'],['脆友整理 13 樣','OPS 馬斯卡彭布丁、二代名菓花生煎餅、Keveren House 伯爵奶油茶、CHEFFLE 起司舒芙蕾、B&C Bakery、古來思魚糕、海鷗 Boogi 周邊等，見「脆友情報」']],note:''},
+{c:'景點',n:'ClubD Oasis 汗蒸幕水上樂園',d:'12/31',q:'클럽디오아시스',f:[['資訊','Busan Pass 紫色 A 區（原價 ₩33,000），10:00–21:00，限 4 小時']],note:''},
+{c:'景點',n:'海雲台藍線公園：天空膠囊列車＋海岸列車',d:'12/31',q:'해운대블루라인파크',f:[['膠囊列車','尾浦→青沙浦約 30 分鐘，一定要提前預約，車廂最多 4 人；入口別跟海岸列車搞混'],['海岸列車','Busan Pass 藍色 B 區']],note:''},
+{c:'景點',n:'Skyline Luge 釜山',d:'1/1',q:'스카이라인루지 부산',f:[['資訊','Busan Pass 紫色 A 區；12/31–1/4 都有營業。對面就是龍宮炸醬麵，走 10 分鐘到樂天 Outlet']],note:''},
+{c:'景點',n:'甘川洞文化村',d:'1/2',q:'감천문화마을',f:[['資訊','Flipbook Studio 手翻書（Pass×2 做一本）10:00–17:00；BUSAN BADA SAND；韓服租借也在 Pass 名單']],note:''},
+{c:'景點',n:'ARTE MUSEUM 釜山（影島）',d:'1/2',q:'아르떼뮤지엄 부산',f:[['資訊','沉浸式光影展，Busan Pass 藍色 B 區（原價 ₩25,000）。<a href="https://cn.artemuseum.com/busan">官網</a>']],note:''},
+{c:'活動・折扣',n:'跨年活動',d:'12/31–1/2',q:'',
+ f:[['廣安里無人機跨年秀','12/31 23:50 一場，3,000 台＋雷射秀（釜山市公告）；天候或通訊不佳可能前一天或當天取消、延後。平常冬季每週六 19:00、21:00'],['海雲台燈光節','11/28–1/10 18:00–23:00，海雲台海水浴場＋龜南路'],['光復路聖誕樹節','約 12/4–1/31 17:30–22:30，南浦洞光復路（文件寫「預計」）']],note:''},
+{c:'活動・折扣',n:'12/31–1/4 黑五折扣店家',d:'',q:'',f:[['8 seconds','12/11–1/7'],['SPAO','12/1–1/4'],['Olive Young','滿 10 萬韓元 95 折券到 12/31（脆友）']],note:''},
+{c:'Busan Pass',n:'紫色免費景點（A 區）可選 2 個',d:'',q:'',f:[],html:ptab(PA),note:'🔥＝你標記想去的。'},
+{c:'Busan Pass',n:'藍色免費景點（B 區）可選 3 個',d:'',q:'',f:[],html:ptab(PB),note:'🔥＝你標記想去的。'}];
+let scat='全部';
+function renderShop(){
+ const cats=['全部',...new Set(S.map(x=>x.c))];
+ $('#sf').innerHTML=cats.map(c=>`<button class="${c===scat?'on':''}">${c}</button>`).join('');
+ $('#slist').innerHTML=S.filter(x=>scat==='全部'||x.c===scat).map(x=>`<div class="card"><div class="meta">${x.c}${x.d?` <span class="tag shop">${x.d}</span>`:''}</div><h3>${x.n}${mapA(x.q)}</h3><div class="floor">${x.f.map(f=>`<p style="margin:8px 0"><b>${f[0]}</b>　${f[1]}</p>`).join('')}</div>${x.html||''}${x.note?`<div class="warn" style="margin-bottom:0">${x.note}</div>`:''}</div>`).join('');
+}
+$('#sf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scat=b.textContent;renderShop()});
+
+/* ===== 脆友情報 ===== */
+const IC={0:"cc_smile_521/DWwFk9Wjyr_",1:"liou_0824/DVRQS5GkqTV",4:"milkydays4/DXEHXWzEeIx",6:"jkpics2018/DWTOaW2FA2p",7:"chinwawa07/DXEn2HYGRNn",10:"bonnie_23studio/DXGqYrnkrG_",13:"coolbau_return/DSl3j0Bkh4Y",14:"eva_1061010/DXJ-47Skmve",15:"cozz.25/DXJirH9mOtI",17:"hannine._.1220/DXOc892E_-T",20:"eva_1061010/DXOu-yWEkvo",31:"vtcosmetics_tw/DXeIDlLE0xa",33:"mr.xx_yumyum/DXlR_GaEZin",37:"kevin_qeuy/DTpaGhzEkMV",38:"happyalulu/DXqNIX7Ezv_",43:"starchestnuthk/DXvV3XBmUYb",45:"kk30000day/DXySg5ekZv1",46:"yapei0414/DX3g4XAADLD",55:"mmtraveltravel/DYZ6yKwEwmf",63:"biosen.kr/DYm6xixCTXl",65:"yvette.choco/DYkiEs_kyb3",75:"liaoyu0181/DWQNfrUke5S",86:"huanguu_/DZXbytrD0_i",88:"lmomelet/DZaZGQiCUkF",89:"a.yiya/DZd0ZSWD0Xr",90:"wn0831/DVJTyu5ki0L",91:"1nniij/DZj8meME7DV",92:"rockykoneee/DVkqNbYkSVe",93:"ogo_trip/DfH0b5KkzUJ",94:"chenpig0314/DfPIAzhgZ3f",95:"roolez553/DfSD1t1mMXS",96:"xuan_9299/DfUTPjciRSO",97:"sinbaeably/DfWkW5jk02q",98:"liz_meng212/DfUbhOFE3qj",99:"movingphoto.kr/DfW7rszANgp",100:"busan.drevers8/DfXOAmzmkDk",101:"reinull/Dar1Po3INvg",102:"guess1428391943/DfXdicBGFEB",103:"chajimeimei/DfWrfork9DR",104:"magician595/DfY2gmgmbmY",105:"liy001873/DfZaYDjEs91",106:"whitesunnie/DfYtE_pk5ov",107:"hua_jil/DfcJBULkyB8",108:"himenana2026/DfbaCMPErf3",109:"zhaoyu_0712/Dfb0Le4mQlw",110:"dc76111/DfZ3MeAnfch",111:"amao_shin/DZCG-wEieqm",112:"windko.tw/DfdljXlEk9k",113:"rita____1217/DfgeTsfj29D",114:"house.3311/DfelHxqAWgV",115:"taijie0118/Dfg1HiwCUDu",116:"oly.love.travel/DfjPRnAkjVA",117:"petitpaws2026/DfjZXyumaIv",118:"jryn_taiwan/DfjC1yMkob7",119:"klooktw/DfkEnp5EQvU",120:"hsinn_6/DfnyvMjD0HT",121:"dr.yunsu_aos/Dfn-gIQn3sB",122:"_aquarius_126/DfmwfsxiaDT",123:"chen_yijun1109/DfoY-ThGRh7",124:"zi_hannnnn_/DfrOdxXEzt3",125:"mmtraveltravel/DfuUOtik1UJ",126:"wuyije/DfuU05Rj9vm",127:"hanorii_5/DfuVnHSkl7G",128:"2222_winnie/DfwpYdJiUQC",129:"yueyuu.kyra/Dfw_DLYGgri",130:"darren_05_31/DfxFjiLn2iC",131:"genius_clinic1/DfyVtFMn0wx",132:"grinabom/DfwyQFEmLaw",133:"roolez553/DfzUwI0mHSC",134:"yajing_1103/DfzHam6ky9e",135:"vands.busan.02/DfzBZ6QEyTQ",136:"swetyangela/DfzB8iZksIl",137:"wenyyyyy_05/Df0x56UkpB1",138:"weiweilee.tw/Df18srTj6h6",139:"sourirezs/Df3h_5-k9P-",140:"lingdang_01/Df2DDTzGuHH",141:"chenjiajun973/Df3b3PpgbGQ",142:"k1j__/Df35dq4n_Y-",143:"barbie.su.910604/Df4gKcvjzZe",144:"frankshow9527/Df32WCWFLV0",145:"jessica.c.213/Df6pLhUGUm6",146:"skipbeat622/Df6Ra5QGI_i",147:"yalo_huang/Df6j3xzH17N",148:"nemo_foodaily/Df69279CVOT",149:"dr.evers_busan01/Df8tiNLiStA",150:"172_pic/Df-NytBk1h7",151:"elly10_15/DgANpRhgY-0",152:"beef.seomyeon/Df_ZT12H_WJ",153:"sheena_1113/DgCuGzOmYc6",154:"vands.busan.01/DgE05VDmeyq",155:"lin_vita/DgCXoCfH9XN",156:"ting0920/DgE3kWRlL1M",157:"me_u_pharm/DgFTs39E1Hp",158:"dr.evers.09/DgHAE1pkuqt",159:"dr.dr_kr/DgHpfg6ocpM",160:"megan225j/DgIFiIVDat-",161:"guaguakang/DgIHwbIo_R2",162:"yun_ezso/DgHVQ2Akpew",163:"twelev22/DgHd1bUnZrJ",164:"jas.daily.tw/DgKK6AIkdGp",165:"2n3dholiday/DgKZL02E7TS",166:"chrislinna/DgKaeZBE6B5",167:"kimsol_k/DgKX_qVEmEy",168:"aa122969/DgM_F41lCyO",169:"no9hanwoo/DgNIMbiEmv8",170:"ba___oo/DgMh3XYAZ3D",171:"mr.xx_yumyum/DRlyJ4jEb-u",172:"cutmay000/DaM4uFKFIHY",173:"im_busan_mama/Det1dfUGblY",174:"nampopharmacy/DgBzYvTIwEO",175:"travelplanner_asia/DbIW9i3E1Kw",176:"coolbau_return/DX0yfO0ki6U",177:"christy._.py/DgPFEJHEuhV",178:"aa122969/DgNGC4OlMct",179:"168_.ccc/DgRvcdPlBZc",180:"t.penny/DgR2zhlkgI4",181:"yawen8628/DgRUAM6khUV",182:"windko.tw/DgTpabqknld",184:"lu.2007.06/DgUvSOeIxln",185:"monaeat/DgVCo-xE4yv",186:"yuttttttttttt/DgYkd3jkl-k",187:"www_da/DgX3IwKI5XN",188:"now091036/DgZkmvQk8a4",189:"celia090203/DgXqjzLiLol",190:"pooh75820/DgZ6Q79kpP4",191:"ig_rich99chu/Dgbpe0zkkWz",192:"anniiee.in.kr/Dge_9gMGoud",193:"__yanish/DgfGRXBGBVk",195:"xiang__yu/DgfQLOBE2wV",196:"bally0521/DghW8PslBbc",197:"_shanchun/DghD8dmka1y",198:"uuuu7716__/DgiBQjdn0US",199:"jia.jiaaa_/DghOMR4EtFv",200:"busan_dao/Dgj35IVEkXV",201:"shirleymygirl/DgkahY1E1EM",202:"yuxuanhuang0314/Dgm6nGWkVgG",203:"wenwen.89/De_jRvHICf9",204:"cutiejess.bb/De-8vAqk5oU",205:"craba.sk/DdbIVo5GsIW",206:"ariellehtw/DgsG6WAEheM",207:"fceatfoods/DguAk1jE6bD",208:"chilinmianshian/DgWiHHmERTr",209:"verna_o15/DgwpgqrGMYB",210:"____ningwei/DgwYVsEDt5Y",211:"xiaoniu.guo/DgxPSXOkizX",212:"thelinlinway/Dgz6BTMEVsI",213:"qmiii910/Dg37oGfGKPr",214:"uuuleiii/Dg7e2skGQLe",215:"yocc.8858/Dg7XdIaoxqx",216:"ice_latte0121/Dg87GRuo3dD",217:"korea.arrival_/Dg9t7m1mLj9",218:"koreaguide.winnie/DhAlxaTkz4S",219:"sunseasunstarlight/DhALN9TkQ-G",220:"bobbyworld_travel/Dg-J2LfmNUe"};
+const IAR=[["all","全部"],["西面","西面・田浦"],["南浦","南浦・札嘎其"],["影島","影島"],["廣安里","廣安里・水營"],["海雲台","海雲台・青沙浦"],["其他","其他・機場"]];
+// [name, area, desc, comment, sources]
+const ID={
+"eat-l":[
+["烤肉・烤腸",[
+["味贊王鹽烤肉","西面","3.5 公分厚切熟成五花，專人代烤；西面店在樂天百貨旁小巷。被最多篇列為必吃。","海雲台店有人等了一個多小時，但覺得好吃值得。",[95,131,133,134,128]],
+["83獬豸 83해치","廣安里","全程代烤、豬肉無腥味，開門時間到不用等，建議先預約或線上候位。","實吃 NT$583/人「可以再吃」；留言推豬皮、蘿蔔絲泡菜。",[109,156,130]],
+["青春烤腸","西面","小腸像烤過的粉腸，實吃 NT$648/人「絕對回訪」。","店家本人來留言致謝；另一則留言也推它。",[156,163]],
+["烤肉的男子（男子烤肉）","","豬肉肥瘦剛好沒豬臭，排煙強吃完身上沒味道，NT$622/人「絕對回訪」。","",[156,130]],
+["釜山烤肋排","","醬味比原味好吃，平日晚上也要排隊，海鮮煎餅好吃，NT$633/人。","有人偏好鹽烤口味。",[156]],
+["老宅邸熟成烤肉","西面","在烤肉比較名單裡常出現。","一人可吃但要點滿 3 萬韓元，可先線上抽號；有人說只有豬肩肉好吃，副食不必點。",[153,130]],
+["釜山食燒肉","","烤肉比較名單第一名。","吃過的人說必吃，直火烤盤香氣難忘，連吃兩次。",[130]],
+["돼지나무 사랑걸렸네 西面本店","西面","大蔥配豬橫膈膜，可沾明太子醬；必點地瓜配冰淇淋。週末不能線上預約，現場抽號等了一個多小時。","在地口味，營業前去排第一輪吃得到。",[136]],
+["불티 Bulti","西面","田浦 전포대로 264-1。不用排隊、全程代烤，點原味和醃醬豬肋排，桌邊雞蛋捲免費，冷麵也好。","",[148]],
+["흑쇠 西面本店（韓牛）","西面","店家自己在脆上經營的烤肉店，可一人用餐。","去過的台灣客人說蒸蛋超好吃、店員親切（店家貼文）。",[152]],
+["西面9號韓牛","西面","1++ 韓牛也有韓豬，有中文小編可預約；12 月晚上 9 點後入場打 88 折（店家貼文）。","",[169,163]],
+["곱테랑 Gobterang（牛腸）","西面","平價 100% 韓牛牛腸，營業到凌晨 2 點，炒飯是哆啦A夢造型。地址：부산진구 중앙대로 680번가길 55-18。","",[164]],
+["꾸석지돌판한우（南浦洞韓牛）","南浦","幾乎都是本地人，店員代烤。부산 중구 보수대로 28。","",[154,135]],
+["1988 부산한우집","廣安里","景觀好但肉普通又貴，NT$1,974/人「不用再吃」。","",[156]],
+["★新增 맛고 연산시청본점（味肉 蓮山市廳本店）","其他","부산 연제구 고분로13번길 9。釜山在地人排隊的烤肉店，店員代烤，不在觀光區（釜山 Airbnb 房東推薦）。","",[212,130]],
+["其他被點名的烤肉","","巨牛現切燒肉、伍班長起司烤肉（海雲台）、雪夜覓、彥陽烤肉、Gohasun、duroomi、味肉蓮山市廳本店、喉嚨烤肉。","留言整理的刷卡排行：烤牛腸 해운대 해담 소곱창순대국、서면 개미집、남포동 부평양곱창；烤肉 서면 부전떡갈비、사미헌。南浦有烤牛腸一條街。",[95,133,130,142,162]]]],
+["豬肉湯飯",[
+["雙胞胎豬肉湯飯","其他","大淵站 30 年老店，豬其林 TOP10。","",[95]],
+["密陽血腸豬肉湯飯 ／ 秀英本家","海雲台","9 天吃 5 間的人最喜歡這兩家，濃郁湯頭附一小撮麵線。","秀英離峰也很多人；蝦醬很鹹，先喝原味再慢慢加。",[133,180,193]],
+["엄용백 돼지국밥 水營總店","廣安里","珉奎、小八同款，湯頭很香。부산 수영구 광안동 76-20。","",[154]],
+["安木豬肉湯飯","廣安里","水營區；首爾聖水分店是米其林推薦。","",[153]],
+["松亭3代豬肉湯飯 ／ 釜田市場湯飯一條街","西面","西面區的湯飯選擇。","",[133]],
+["真豬肉湯飯","廣安里","","",[153]],
+["留言補充","","朝鮮豬肉湯飯、「水邊最高」豬肉湯飯也有人推。","",[180,193]]]],
+["海鮮・生魚片・粥",[
+["해운회관 Haeund Hoegwan","海雲台","鰤魚生魚片，雙人套餐 KRW 85,000，下午 4 點開門就去。","沒有一人套餐，要單點。",[201]],
+["富平洞海鮮店","南浦","鮭魚生魚片＋海鮮火鍋，四人人均台幣 400 出頭。地址：부평동1가 35-47。","",[149]],
+["부산조개창고 樂天世界店（貝殼倉庫）","其他","斜坡滑車附近，海鮮吃到飽每人 25,000 韓元，最好 17:00 開門就到。","沒限時；把奶油、起司、菇、玉米放鋁箔盒一起烤；可能另收座位費。",[196]],
+["신사 꽃게당（醬蟹）","海雲台","小八同款，店裡很多藝人簽名。우동 627-1。","",[154]],
+["濟州家鮑魚粥","西面","樂天百貨對面，08:00–21:00。","有人說海雲台「大海鮑魚粥」更好吃；白帶魚也推。",[181,133]],
+["札嘎其市場現撈海鮮 ／ 1號貝殼店烤扇貝","南浦","","",[133,135]],
+["螞蟻家辣炒章魚","西面","甜辣下飯。","另一間辣炒章魚有一桶海苔可加，店名在圖片裡。",[133,135,189]],
+["海雲台盲鰻","海雲台","辣炒盲鰻配燒酒。","有人吃完脹氣拉肚子。",[95,127]],
+["其他推薦","","海女海膽、Clam House、Gonagon 韓食、Having Moment 海景咖啡。","",[135]]]],
+["雞・湯・麵・小吃",[
+["영도다리삼계탕（人蔘雞湯）","影島","骨肉分離、有中文菜單，小菜有雞胗。","蔥花底下藏著鮑魚。",[113]],
+["明星一隻雞","南浦","排隊久，有固定公休日。","",[160,113]],
+["炸雞","","60炸雞（脆友推，冷掉也好吃）；炸雞界愛馬仕的玉米口味。","60炸雞選 CCC 挑中翅；南浦「二代天地」醬油口味不辣，長輩愛；BHC 起司口味。",[138,134,114]],
+["한끼맛있다 西面店（義大利麵）","西面","田浦站 7 號出口步行 6 分；最便宜海鮮醬義大利麵 200 多台幣，蝦超多。11:30–22:00。","奶油蟹燉飯也被推是釜山第一名；餐期建議預約。",[165]],
+["西面魚板飯捲","西面","西面站 2、4 號出口，辣魚板 2,000、原味 1,500，湯好喝。","",[177]],
+["왕뼈왕오리（一人份馬鈴薯豬骨湯）","其他","東萊 동래로79번길 27，中午便宜，可免費加年糕泡麵。","",[185,141]],
+["中華料理","南浦","옥생관（排隊半小時，評價普通）。","留言推 장성향、짬뽕관 釜山站店、萬里香。",[166]],
+["海雲台小店","海雲台","솔솥 釜飯、Nomore Pizza、핵밥 魚餅烏冬。小香燉牛排骨。","",[154,153]],
+["巨大牛骨湯","","","有人在跨年推薦串裡說超爆好吃。",[137]]]],
+["甜點・咖啡・麵包",[
+["All Sunday 貝果","西面","當地人排隊，推無花果＋奶油抹醬。","",[134,160,137]],
+["BIFF 廣場黑糖堅果糖餅","南浦","李昇基同款，約台幣 55 元。","海雲台市場走到底的「名品糖餅」被好幾人說最好吃。",[134,133,153,114]],
+["糯米糖餅（釜田市場）","西面","當地人排不停，起司口味現做 5 分鐘，比 BIFF 便宜。","市場裡的豬肉漢堡排也很推。",[178]],
+["ClamSand 貝殼夾心餅","海雲台","青沙浦，膠囊列車站走 1 分鐘，濃巧克力一天 10 盒，建議上午去。","",[132]],
+["Off On（法式吐司早午餐）","海雲台","佑洞 517-12。","",[199]],
+["ovone 오브원（蛋糕）","海雲台","12:00–18:00，通常三四小時賣完。","",[197]],
+["DUPLIT 水果蛋糕","廣安里","광남로 195-6，10 點開門。","",[167]],
+["Cafe Haian 小熊蛋糕 ／ Oh!Crepe","西面","Oh!Crepe 西面、海雲台都有。","",[160,133,134]],
+["名單：麵包與咖啡","","廣安里 Le Feuille、尾浦自然島鹽麵包、青沙浦 Diart、廣安里 working holiday、Caffeine charger、Waveon、Raw & Sweet（海雲台可麗露、費南雪）。","Once a scenery 有人說很雷。",[153,133,6]],
+["★新增 南浦洞蛋塔","南浦","有巧克力口味，廣安里也有分店（店名在圖片裡）。","評價兩極：有人說好吃，有人說台灣的比較好吃；包裝好看。",[208]],
+["麝香葡萄（★更新）","西面","西面站地下街 10 號出口附近，晚上 9 點多還有開；11 月一串 3,000 韓元，12 月中回報一串 6,000、草莓一盒約 20 顆 15,000。","西面 15 號出口外的市場 4 串一盒 5,000 更便宜；釜田市場、南浦洞也買得到。",[112,110,215]]]]],
+"shop-l":[
+["服飾",[
+["西面地下街","西面","寶藏服裝店多；Minx 四件台幣 1,000。","13 號出口；14:30 後開的店比較多。",[161,172]],
+["田浦 7 號出口一條街","西面","便宜好買、可退稅。","有人提醒注意產地。",[147]],
+["WANNABE 西面店","西面","男女都能買爆，斜對面可退稅。釜田洞 222-1。","也有人說便宜但質料普通。",[175,172]],
+["田浦・西面・Centum 品牌","西面","MARITHÉ、What it isn't、STAND OIL（田浦）；MUSINSA STANDARD、ÅLAND（西面）；COVERNAT、thisisneverthat、emis（新世界 Centum B2）。","",[140]],
+["西面→田浦順路","西面","樂天百貨（Gentle Monster、Matin Kim、A.P.C.、Beaker）→ Musinsa Standard → Avivere → LUFT → Bracket Table。","",[131]],
+["南浦光復路","南浦","SPAO、MIXXO、8SECONDS、WONDER PLACE、Wacky WiLLy、CINE SHOP、GENERAL IDEA、WHO.A.U、TOP10、Kodak、Blue Elephant、ADERERROR。","樂天百貨光復店 1F HAGO:HAUS 必逛；光復路、BIFF 有舞蹈褲小店。",[174,190,170,140]],
+["樂天 Outlet 東釜山","其他","上百品牌，部分五折，有超市和 Olive Young，在 IKEA 旁。","玩完 Skyline Luge 走過去；住松亭搭公車或 Uber。",[171]],
+["★新增 西面地下街皮件小物店","西面","包包有三揹款，老闆會主動拿給你試背；店名在圖片裡。","老闆會講中文和台語、戴愛台灣胸章，給台灣人折扣，同款比外面便宜。",[209]],
+["EPT 鞋","海雲台","南浦之外海雲台也開了門市，海雲台站 3 號出口附近，滿 10 萬有抽獎。","",[173,190]]]],
+["香氛",[
+["hetras 油漆罐香氛","海雲台","粉色款最多人推，兩罐一組約台幣 200 多；也有護手霜、車香。","買兩樣九折還可退稅。",[198,168,173]],
+["SCENTICA（★更新）","西面","田浦店、西面店，有釜山限定、廣安里限定香水；買 15ml 送小皮革包。","12 月買兩瓶送一大堆贈品，現場還能抽獎（香氛袋、2ml 香水），同行沒買的也能抽。",[195,213]],
+["YOUSSOFUL 香水","","蘋果味很受歡迎。","",[168]]]],
+["棉被（國際市場）",[
+["大明寢具","南浦","三家比價最便宜、會幫真空壓縮綁繩；被推最多次。","有人台幣 2,000 買到天絲雙人厚被；寄回台灣 3 天到、可送飯店。",[145,115]],
+["藝珠寢具 예주이불","南浦","札嘎其站 7 號出口步行約 300 公尺，路口是 한일사약국。","老闆會真空壓縮。",[104]],
+["京信 ／ 棉花 ／ 永一","南浦","京信最貴（9–14 萬）。","永一四季被一條 65,000；京信四季被 75,000–80,000。",[145]],
+["★新增 天夜寢具","南浦","單人冬被 68,000 韓元，可收台幣；12 月各家四季被報價多在 7 萬上下。","留言提醒：很多店把混紡說成 100% 天絲，買前看洗標成分；這位買家的洗標其實是莫代爾、超細纖維、聚酯纖維。",[211]]]],
+["超市・伴手禮",[
+["Hanaro 農協超市 札嘎其店","南浦","札嘎其 10 號出口（BIFF 對面），當地人採買，裡面有大創，可退稅。","人蔘產品比較便宜、水果好買；釜田市場對面也有一間。",[188]],
+["樂天超市","南浦","樂天百貨光復店 B1。","伴手禮分享在圖片裡。",[143,160]],
+["咖啡糖","","CU、GS25、7-11、emart24 都有。","金海機場安檢後的 CU 也買得到；有人說橘色很難吃。",[144,146]],
+["甘川洞文化村零食","南浦","被說好吃到捨不得送人。","起司、巧克力口味也好吃，海雲台也有店。",[129]],
+["★新增 釜山必買伴手禮 13 樣","","BUSAN BADA SAND 奶油夾心餅乾、OPS 馬斯卡彭布丁、二代名菓花生煎餅、Keveren House 伯爵奶油茶、CHEFFLE 起司舒芙蕾、B&C Bakery、古來思魚糕、海鷗 Boogi 周邊、甘川洞小王子紀念品、Arte Museum 名畫扭蛋、STAND OIL、Wacky WiLLY、GENTLE MONSTER。","BADA SAND 好幾人說普通又貴，也有人一次吃六片。",[220]],
+["★新增 釜山大創","","洗衣袋、加濕器、廚房剪刀、矽膠鍋鏟、矽膠分隔保鮮盒、微波加熱盒、魚板湯沖泡包、有蓋無酒精濕紙巾、黏果蠅、去杯垢、乾洗髮、兒童 OK 蹦與貼紙。","釜山站店貨最齊全、人少；海雲台 2 家、南浦洞 1 家、影島 1 家（影島不能退稅）。",[210]]]]],
+"beauty-l":[
+["藥局",[
+["國際藥局 국제약국","南浦","중구로 22。消費 75 萬韓元送 4 條 PDRN 唇膏，藥師會講一點中文。","眼藥水別家 13,000 這裡更便宜，藍色熊貓霜 8,000–1 萬。",[20]],
+["溫藥局 Nampo On","南浦","送很多糖果面膜，還能抽獎，溝通沒問題，隔壁就是 Olive Young。","有人要買到 50 萬韓元才拿到一盒面膜。",[179,174]],
+["彩虹藥局","南浦","約 600 平方公尺，有行李寄放、休息區、退稅。","藥局自己留言（院方說法）。",[190,185,198]],
+["新釜山藥局","南浦","藥局打工的人分享自用品；褪黑素有 2mg、5mg。","",[88]]]],
+["Olive Young 優惠",[
+["滿 10 萬韓元 95 折券","","2026/11/29–12/31，出示條碼最多折 1 萬，還能再退稅。","",[182,186]],
+["海雲台總店滿 6 萬送盥洗包","海雲台","出示 Busan Visit Pass；廣安、西面等約 10 間都可換。","南浦新開的四層樓店也可以。",[126]],
+["樂天 Outlet 店免費迎賓禮","其他","先在 Klook 領釜山樂天 Premium Outlets 券，出示 QR 拿貝果脆片 4 包。","",[150,125]],
+["化妝包","","連店家 WiFi 註冊會員就能領。","用釜山 pass 在海雲台消費 6 萬又拿一個；廣安里門市出示 pass 直接給。",[14]],
+["南浦最大的 Olive Young","南浦","","",[162,190]]]],
+["點名的保養品",[
+["黑眼圈眼霜（K3Some 3%）","","藥局黑眼圈眼霜，米粒大小點眼周。","橘色 Dr.Melaxin EYEPHALT 眼袋霜、紫色 Hanmi PRO-CALM RED X 舒緩霜；只改善色素型黑眼圈。",[155]],
+["★新增 韓國藥師推薦三大保養成分","","成分與產品整理在圖片裡。","作者用第三個「喬雅可」系列改善脖子細紋。",[214]],
+["面膜","","韓國 MVP：e.p.t.q 藍酮胜肽、麗素妍銀色。","Torriden 可無腦買；痘痘敏感選 Mediheal；Dermafix 比 Biodance 好用。",[122]]]],
+["其他免費禮",[
+["釜山免費拿","其他","樂天超市單筆滿 10 萬送購物袋；金海機場出海關 1–4 號門「Welcome to Busan」憑機票領小禮物。","",[187]]]]],
+"clinic-l":[
+["群組名單上的診所",[
+["JRYN 珍妍","西面","西面、南浦都有，在地大型連鎖，美國音波 300 發 2 萬台幣出頭。","有人做麗珠蘭、黃金微針、肉毒覺得不錯但是流水線；有人說等候區都是在地人、不貴；也有人在「J 家」等到 11:30 才有中文諮詢。院方說法：各國同價、0 面診費。",[103,105,123,101,139,204,205]],
+["Centum BB","海雲台","整形外科專門醫，院長一對一面診、劃線設計。","院方說法：開診十幾年、親自施作。",[103,123,204]],
+["The First（大淵）","其他","專門醫坐診、院長一對一。","有人鳳凰電波做完一直很緊；院方說有 4 位紅標皮膚科專門醫、含稅價。",[103,123,105]],
+["VANDS 本思","海雲台","台灣遊客多，西面、Centum、南浦也有分店。","留言：是流水線但能接受。院方報價：麗珠蘭黑盒 2cc 13.5 萬、Re2O 6cc 29 萬、ONDA 10KJ 78,000 起、美音二代 300 發 79 萬。",[123,105,206]],
+["Midam","海雲台","","去過的人：服務好、不推銷、院長很溫柔、有中文翻譯。",[101,105]],
+["The Ollim 奧琳提拉","海雲台","","醫生親自面診，諮詢師是台灣人，完全不推銷，還會說哪裡打太多。",[101,105]],
+["D-DAY","南浦","","三位留言都推：週日有營業、中文翻譯、不強迫推銷、院長技術好。",[101,105]],
+["Art of Shine（AOS）","西面","西面站 7 號出口 3 分鐘，輪廓抗衰、自然注射，院長會看面部風水，有中文翻譯。","",[204,203,121]],
+["BSK 李賢宰皮膚科","西面","代表院長是皮膚科專門醫。","西面 @bsk_yoonha 被說便宜、技術嫻熟。",[204,206]],
+["Renovo 麗諾 ／ THE FACE ／ Barog","西面","Renovo 客製規劃；THE FACE 9 層大樓、台韓同價；Barog 首爾大學院長、價格親民。","",[103,123]],
+["其他被列入名單","","Gray’s（海雲台）、Jeirin、Dr.Evers、Elblanc、NELL CLINIC（西面）、賽莉塔（11 月 1+1 活動）。","",[123,101,103,162]]]],
+["比價與做功課",[
+["醫美價格比較表","","第一次在釜山做醫美的人整理了含價格的表格，留言索取會私訊。","",[206]],
+["釜山醫美紅黑榜","","黑榜名字在圖上被遮掉，列了到店加價、院長被掉包等套路。","",[139]],
+["釜山價格約首爾一半","","貼文的說法。","",[103]]]]],
+"info-l":[
+["換錢",[
+["MONEYPLANET 南浦","南浦","光復路 39-1，札嘎其 7 號或南浦 1 號出口 5 分鐘；週一至六 9–20、日 9–18。官網找無人 Kiosk 可換 100 韓元零錢。","建議帶台幣；已有美金才用美金。",[106]],
+["西面老奶奶","西面","","有人回報匯率 40.9。",[133,120]],
+["MONEY BOX 等 8 間","","匯率最強：南浦（友利、MONEY BOX）、西面（那英、MONEY BOX）；金海機場輕軌站 1 樓 MONEY BOX 比航廈銀行划算。帶護照正本，千元台幣匯率最好。","海雲台的匯率可能稍差。",[200]]]],
+["通行證與網路",[
+["Visit Busan Pass","","各平台比價與折扣碼；11/11 有多個五折、買一送一時段。","Pelago（新航）買也便宜；實體卡記得兌換。持 pass 可免費玩樂天樂園、斜坡滑車、Hyfly 等。",[97,116,117,119,150]],
+["eSIM","","Klook 5 天吃到飽台幣 277、6 天 294，可開熱點。","有人遇到只有 4G。",[107,124]],
+["★新增 Visit Busan Pass 24 小時自助領卡機","其他","金海機場、釜山站。可現場買，也可線上買後掃 QR 領卡；領卡後要掃卡片背面 QR 開卡才能用。","釜山車站過午夜 12 點大廳會拉鐵門，半夜可能領不到。",[218]]]],
+["入境",[
+["★新增 電子入境卡暫停，改填紙本","","2026/12/14 22:30 到 2027/1/6 電子入境卡網站維修，入境改填紙本入境卡（飛機上或機場拿）。用英文填，生日寫 8 碼，在韓地址寫飯店英文名，目的勾 Tour，記得簽名、帶一支筆。","已登錄 SES 自動通關的人不用填。",[217,216]],
+["★新增 第一次入境現場辦 SES","","仁川 T1 跟著台灣護照指標走，排約 10 分鐘辦好 SES 再走自動通關；T2 有 24 小時櫃位。","不確定的話先在飛機上拿紙本入境卡備用。",[219]]]],
+["住宿",[
+["住哪一區","","第一次去多數人推西面（1、2 號線交會）；想看海住廣安里或海雲台；南浦也被推。","有人先住海雲台或廣安里兩晚，再換西面或南浦。",[162]],
+["西面皇后酒店","西面","會用 LINE 傳訊息的貼心飯店。","老闆熱心、浴室有電棒捲，可先 LINE 問房價。",[111]],
+["海雲台 CP 值飯店","海雲台","地板會發熱、可寄放行李、門口就是地鐵站、出去有三間 OY（飯店名在圖片裡）。","",[96]],
+["西面住宿候選","西面","TT 飯店、TRT 飯店、西面X飯店。","留言推西面城市住宿飯店、SOTA 套房。",[108,162]]]],
+["交通與景點",[
+["海雲台膠囊小火車","海雲台","尾浦→青沙浦約 30 分鐘，一定要提前預約，車廂最多 4 人，入口別跟海岸列車搞混。","",[158,95,133]],
+["機場接送","其他","全程中文、約台幣 1,300。","",[96]],
+["叫車","","帶長輩建議叫 Uber，記得要收據。","也有人覺得釜山 Uber 很恐怖。",[114,100]],
+["田浦免費拍照店","西面","24 小時無人自拍，免費小票拍照，手翻書 ₩8,000。서전로68번길 52。","",[99]],
+["夜景看海","","海雲台夕陽→冬柏島→廣安里橋景；另一晚南浦港與龍頭山。","",[159]],
+["行程範本","","5 天 4 夜、3 天不繞路、12 月行程、四天三夜快閃、懶人行程。","",[95,100,102,160,142,93,157]]]],
+["活動與天氣",[
+["廣安里無人機秀","廣安里","冬季每週六 19:00、21:00；12/31 23:50 加碼 3,000 台跨年秀。","",[169,191]],
+["Christmas Village Busan","海雲台","11/26–12/25，釜山電影殿堂戶外廣場，平日約台幣 149。","",[157]],
+["跨年怎麼排","","倒數在廣安里、日出在海雲台，兩地之間計程車難叫。","",[94]],
+["12 月很冷","","海邊風大，羽絨外套、帽子、口罩都要帶。","",[184,121]]]]],
+"seoul-l":[
+["藥局・保養必買",[
+["PDRN 修護霜","","大家說「沒買要罰站」，新出微針版，一條不到台幣 500。","明洞熊貓藥局被說最便宜，藥師講中文。",[17,0,7]],
+["VT PDRN 系列","","CP 值高。","",[31]],
+["PDRN 眼藥水","","有人點了覺得看得更清楚。","眼科醫師留言：是加強版人工淚液，改善的是乾眼，不是老花。",[65]],
+["藥局必買整理","","功效整理在圖片裡。","",[15]],
+["韓國買不到的寶藏","","Mediheal 粉紅軟膜、喝的 PDRN（葡萄味）、祛痘膏三色、Fixx 定妝噴霧、OY 睡眠軟糖、頭皮滾珠、檸檬橄欖油膠囊、吸的希臘優格、高湯錠。","Bucks & Leather 真皮包約 3,000 台幣；EPT 鞋。",[1]],
+["隱形眼鏡色號","","Olens Viviring beige、Nella ash gray、Russian Smoky gray、Misty gray、Glowy tear gray。","樂天免稅 app 的 lensme 60 片台幣 724。",[37,4]]]],
+["大創 Daiso",[
+["大創必買清單","","整理在圖片與樓中樓。","留言：消腫面膜、留香三天的髮香、藍色隔離霜。",[90,91,92]]]],
+["超市零食伴手禮",[
+["零食大賽","","Ediya 馬鈴薯巧克力薄餅（釜山買得到）、海太馬鈴薯薄餅、三層薄脆餅乾、樂天 Binch、沾醬洋芋片、蜂蜜芥末口味、草莓無糖茶包、即溶咖啡。","樂天百貨 50 條裝 26,900；仁川機場 T1 黃油餅乾；杜拜巧克力在機場免稅店。",[6]],
+["超商","","蘋果汁被推。","",[6]]]],
+["免稅・折扣・會員",[
+["免稅返點","","YSL、Coach 等免稅店價差大；新世界金卡 9 折再返點 12%。","只限實體店。",[13]],
+["樂天百貨會員卡","","拿護照辦卡 95 折，還能當交通卡。","11 樓免稅會員券要滿 50 美元才折 1 萬。",[46]],
+["Olive Young 會員禮","","6 月滿 5 萬可領，出示會員條碼。","店員可能會問名字。",[89]],
+["折扣時間表","","韓國六月折扣季、黑五時間表（OY 年末特賣 12/1–12/7、MUSINSA 黑五 11/16–11/26）。","",[63,118]],
+["退稅提醒","","市區退稅後出境流程沒完成會被補刷卡。","",[45]],
+["其他","","明洞通行證免費領面膜；仁川 T1 的 JCB 免費貴賓室。","",[55,33,86]]]]]
+};
+const ISRC=[[96,"11-04","海雲台 CP 值住宿"],[98,"11-04","住宿針孔檢測提醒"],[97,"11-05","釜山通行證比價"],[99,"11-05","田浦免費拍照店"],[100,"11-05","3 天不繞路行程"],[102,"11-05","12 月行程表"],[103,"11-05","釜山醫美 6 間"],[104,"11-06","藝珠寢具"],[105,"11-06","醫美三選一求心得"],[106,"11-06","MONEYPLANET 換錢"],[107,"11-07","Klook eSIM"],[108,"11-07","西面住宿求推薦"],[109,"07-15","83獬豸"],[110,"11-06","便宜麝香葡萄"],[111,"06-01","西面皇后酒店"],[112,"11-08","西面地下街葡萄"],[113,"11-09","影島人蔘雞"],[114,"11-08","帶媽媽 7 天美食"],[115,"11-09","大明寢具"],[116,"11-10","通行證 11/11 五折"],[117,"11-10","通行證 Pelago"],[118,"11-10","黑五時間表"],[119,"11-10","Klook 雙 11"],[120,"11-12","南浦換錢所"],[121,"11-12","12 月穿搭"],[122,"11-11","面膜心得"],[123,"11-12","醫美不踩雷名單"],[124,"11-13","Klook eSIM"],[125,"11-14","OY 免費禮"],[126,"11-14","海雲台 OY 盥洗包"],[127,"11-14","美食紀錄"],[128,"11-15","美食心得"],[129,"11-15","甘川洞零食"],[130,"11-15","烤肉大比拼"],[131,"11-16","西面→田浦逛街"],[132,"11-15","ClamSand"],[133,"11-16","三大區攻略"],[134,"11-16","5 間人氣美食"],[135,"11-16","9 種美食"],[136,"11-16","大蔥豬橫膈膜"],[137,"11-17","跨年求推薦"],[138,"11-17","炸雞"],[139,"11-18","醫美紅黑榜"],[140,"11-17","服飾包包店"],[141,"11-18","馬鈴薯排骨湯"],[142,"11-18","三天懶人行程"],[143,"11-18","樂天超市伴手禮"],[144,"11-18","咖啡糖"],[145,"11-19","棉被三家比較"],[146,"11-19","機場咖啡糖"],[147,"11-19","田浦一條街"],[148,"11-19","Bulti 烤肉"],[149,"11-20","富平洞海鮮"],[150,"11-20","Outlet OY 迎賓禮"],[151,"11-21","伴手禮甜點"],[152,"11-21","흑쇠 韓牛"],[153,"11-22","釜山吃什麼清單"],[154,"11-23","6 間美食"],[155,"11-22","黑眼圈眼霜"],[156,"11-23","烤肉實吃心得"],[157,"11-23","懶人包第一彈"],[158,"11-24","膠囊小火車"],[159,"11-24","夜景看海"],[160,"11-24","四天三夜行程"],[161,"11-24","西面地下街服裝"],[162,"11-24","住哪區"],[163,"11-24","西面吃什麼"],[164,"11-25","Gobterang 牛腸"],[165,"11-25","西面義大利麵"],[166,"11-25","中華料理"],[167,"11-25","DUPLIT 蛋糕"],[168,"11-26","香水護手霜"],[169,"11-26","無人機秀＋9號韓牛"],[170,"11-26","南浦洞 HAGO:HAUS"],[171,"2025-11-28","樂天 Outlet"],[172,"06-30","地下街 Minx"],[173,"10-20","EPT 海雲台"],[174,"11-22","南浦服飾店"],[175,"07-23","WANNABE"],[177,"11-27","魚板飯捲"],[178,"11-26","糯米糖餅"],[179,"11-28","南浦溫藥局"],[180,"11-28","豬肉湯飯 5 間"],[181,"11-28","濟州家鮑魚粥"],[182,"11-29","OY 95 折券"],[184,"11-29","12 月外套"],[185,"11-29","一人份豬骨湯"],[186,"11-30","OY 折扣"],[187,"11-30","免費禮整理"],[188,"12-01","Hanaro 農協超市"],[189,"11-30","辣炒章魚"],[190,"12-01","南浦洞必逛"],[191,"12-02","12 月無人機"],[192,"12-03","烤肉合集"],[193,"12-03","四餐心得"],[195,"12-03","SCENTICA"],[196,"12-04","貝殼倉庫"],[197,"12-04","ovone"],[198,"12-04","hetras 香氛"],[199,"12-04","Off On 法式吐司"],[200,"12-05","換錢 8 間"],[201,"12-05","해운회관 生魚片"],[202,"12-06","西面必逛"],[204,"10-27","釜山醫美口袋名單"],[205,"09-18","醫美討論"],[206,"12-08","醫美價格表"],[207,"12-09","飲料"],[208,"11-30","南浦洞蛋塔"],[209,"12-10","西面地下街皮件店"],[210,"12-10","大創戰利品"],[211,"12-10","天夜寢具冬被"],[212,"12-11","맛고 烤肉"],[213,"12-13","SCENTICA 釜山限定香水"],[214,"12-14","藥師推薦保養成分"],[215,"12-14","西面地下街葡萄在哪"],[216,"12-15","電子入境卡維修"],[217,"12-15","紙本入境卡填法"],[218,"12-16","通行證自助領卡機"],[219,"12-16","現場辦 SES"],[220,"12-15","必買伴手禮 13 樣"]];
+const ISEC=[['eat-l','吃什麼'],['shop-l','逛街購物'],['beauty-l','藥局・美妝・超市'],['clinic-l','醫美'],['info-l','實用情報'],['seoul-l','之前的必買清單']];
+let iarea=LS.get('iarea','all'),isec='all';if(!IAR.some(a=>a[0]===iarea))iarea='all';
+const iurl=i=>{const[u,c]=IC[i].split('/');return 'https://www.threads.com/@'+u+'/post/'+c};
+const ilk=i=>IC[i]?`<a href="${iurl(i)}" target="_blank" rel="noopener">@${esc(IC[i].split('/')[0])}</a>`:'';
+function renderIntel(){
+ $('#iar').innerHTML=IAR.map(([k,l])=>`<button data-a="${k}" class="${k===iarea?'on':''}">${l}</button>`).join('');
+ $('#isec').innerHTML=[['all','全部類別'],...ISEC].map(([k,l])=>`<button data-s="${k}" class="${k===isec?'on':''}">${l}</button>`).join('');
+ const q=$('#iq').value.trim().toLowerCase();let tot=0;
+ $('#ilist2').innerHTML=ISEC.filter(([k])=>isec==='all'||isec===k).map(([k,l])=>{
+  const gs=ID[k].map(([h,items])=>{const vis=items.filter(it=>(iarea==='all'||it[1]===iarea)&&(!q||(it[0]+it[2]+it[3]).toLowerCase().includes(q)));tot+=vis.length;
+   return vis.length?`<div class="card"><h3>${esc(h)} <span class="meta">${vis.length} 則</span></h3><ul class="it">${vis.map(it=>`<li><b>${esc(it[0])}</b>${it[1]?` <span class="tag">${esc(it[1])}</span>`:''}${it[2]?`<p class="d">${esc(it[2])}</p>`:''}${it[3]?`<p class="cm">${esc(it[3])}</p>`:''}<div class="src">來源 ${it[4].map(ilk).join('')}</div></li>`).join('')}</ul></div>`:''}).join('');
+  return gs?`<h3 class="secttl">${l}</h3><div class="grid">${gs}</div>`:''}).join('')||'<p class="meta">找不到符合的項目。</p>';
+ $('#icnt').textContent=`符合 ${tot} 則`;
+}
+$('#isrc').innerHTML=ISRC.map(([i,d,t])=>`<tr><td style="white-space:nowrap">${esc(d)}</td><td>${ilk(i)}</td><td>${esc(t)}</td></tr>`).join('');
+$('#iar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;iarea=b.dataset.a;LS.set('iarea',iarea);renderIntel()});
+$('#isec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;isec=b.dataset.s;renderIntel()});
+$('#iq').addEventListener('input',renderIntel);
+
+/* ===== 醫美比價（資料來自使用者自己的比價表） ===== */
+const CLN = [
+      {
+        id: 'fillstox',
+        name: 'FILLSTOX 醫美診所',
+        krName: '필스톡스의원',
+        pipelineType: 'non-pipeline',
+        pipelineLabel: '非流水線・院長 1 對 1',
+        pipelineBadge: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        location: '西面站 2 號出口／地下街 12 號出口步行 2 分鐘',
+        rating: '4.9 ★（台灣／小紅書極高口碑）',
+        highlights: '中外國顧客同價、絕不強迫推銷、全程中文翻譯陪同；黃金微針與音波價格全含探頭無隱藏費用。',
+        surchargeNote: '除肉毒與基礎管理外皆為院長 1:1 門診；膠原蛋白/填充指定代表院長另加 20 萬韓元。',
+        microneedleSingle: [
+          { name: 'Sylfirm 黃金微針（矽谷電波・含探頭）', base: 600000 },
+          { name: 'Virtue RF 黃金微針（單機含探頭）', base: 600000 }
+        ],
+        microneedleCombo: [
+          { name: 'Virtue RF 黃金微針 + Newarti 水光精華（全含探頭）', base: 600000, tag: '招牌全包' },
+          { name: '加購：菲洛德 Fillroad（鮭魚 PDRN 1cc / 2cc / 4cc）', base: 150000, note: '2cc 26萬 / 4cc 40萬' },
+          { name: '加購：麗珠蘭黑盒 2cc + 水光肉毒 + LDM 管理', base: 400000 }
+        ],
+        lifting: [
+          { name: '韓版超音波刀 600發 / 800發', base: 300000, note: '800發 40萬' },
+          { name: '韓版超音波刀 400發 + VRO 電音波 400發（輪廓組合）', base: 300000, tag: '高CP電音雙波' },
+          { name: '韓版熱瑪吉 Density 第三代探頭 300發 / 600發', base: 1000000, note: '600發 180萬' },
+          { name: '美版超音波刀 Ultherapy Prime 二代 300發 / 600發', base: 1200000, note: '600發 240萬' },
+          { name: 'SOFWAVE 索夫波 100發 / 200發', base: 1000000, note: '200發 200萬' }
+        ],
+        jawline: [
+          { name: '鑽石超塑 Inmode FX（10分鐘全區）', base: 200000 },
+          { name: '鑽石超塑 Inmode FORMA（12K / 14K / 18K）', base: 200000, note: '14K 25萬 / 18K 30萬' },
+          { name: '鈦提升 Titanium 80KJ（全臉拉提亮白）', base: 700000, tag: '無痛即時提拉' },
+          { name: '無痛提拉 Alltite 600發', base: 800000 },
+          { name: 'FILLSFIT 輪廓/雙下巴溶脂針 1盒', base: 200000 },
+          { name: '下顎線緊緻肉毒（Coretox / 德國 Xeomin 半價）', base: 100000, note: '德國 15萬' }
+        ],
+        botox: [
+          { name: '咀嚼肌 50U（韓國 Coretox / 德國 Xeomin / 英國 Dysport）', base: 60000, note: '德國 12萬 / 英國 15萬' },
+          { name: '咀嚼肌 75U（韓國 Coretox / 德國 Xeomin / 英國 Dysport）', base: 80000, note: '德國 16萬 / 英國 22萬' },
+          { name: '全臉緊緻皮膚肉毒（Coretox / 德國 Xeomin）', base: 200000, note: '德國 30萬' }
+        ]
+      },
+      {
+        id: 'aos',
+        name: 'Art of Shine CLINIC 釜山 (AOS)',
+        krName: '아트오브샤인의원 서면',
+        pipelineType: 'non-pipeline',
+        pipelineLabel: '非流水線・院長 1 對 1 客製',
+        pipelineBadge: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        location: '西面站 7 號出口步行 3 分鐘（西面路 48 號 8 樓）',
+        rating: '4.9 ★（12月聖誕限定・週末週日皆有營業）',
+        highlights: '強調原廠正貨定量與 1:1 個人化評估，12 月限定海芙音波 300發 9.9萬、ONDA 60kJ 45萬、美版音波 300發 99萬極具競爭力。',
+        surchargeNote: '海報標註「*未含增值稅」；Potenza 套餐若需使用 Pump 導入探頭，現場可能另計探頭費。',
+        microneedleSingle: [
+          { name: 'Potenza 黃金微針單做（12月限定）', base: 180000 }
+        ],
+        microneedleCombo: [
+          { name: 'Potenza 黃金微針 + 喬雅露 Skin 2cc（12月限定）', base: 330000, tag: '12月聖誕特惠' },
+          { name: 'Potenza 黃金微針 + 喬雅露 Skin 4cc + 舒緩鎮靜管理', base: 490000 },
+          { name: 'AOS 綜合水光套餐（Cellredm 7cc+麗珠蘭2cc+眼周2cc+全臉水光肉毒+白玉）', base: 1290000, tag: '全效豪華水光' }
+        ],
+        lifting: [
+          { name: '面部海芙音波 300發 / 600發 / 900發', base: 99000, tag: '9.9萬入門神價', note: '600發 19萬 / 900發 27萬（頸部300發 12.9萬）' },
+          { name: '美版音波 300發（單機緊緻提升）', base: 990000, note: '300發+LDM+肩頸護理 130萬 / 600發+管理 240萬' },
+          { name: '鳳凰電波 600發 + 全臉水光肉毒 + LED 光療 + 肩頸護理', base: 2200000, note: '900發組合 330萬' },
+          { name: '美版音波 300發 + 鳳凰電波 300發 + 水光肉毒 + 管理', base: 2500000, tag: '12月雙波套餐', note: '各600發 400萬' }
+        ],
+        jawline: [
+          { name: 'ONDA 60kJ（深層加熱・緊緻塑形）', base: 450000, tag: '12月限定' },
+          { name: 'ONDA 100kJ / 120kJ', base: 690000, note: '120kJ 79萬' },
+          { name: '全臉埋線提升（Mint 提升線 10根 + Mint Mono 線 30根）', base: 1490000 }
+        ],
+        botox: [
+          { name: '全臉水光肉毒（含於電音波／水光套餐中，單項需現場評估）', base: 150000, note: '現場提供韓國產 / Coretox / Xeomin / Nabota' }
+        ]
+      },
+      {
+        id: 'thefirst',
+        name: 'THE FIRST 皮膚科',
+        krName: '더퍼스트피부과',
+        pipelineType: 'non-pipeline',
+        pipelineLabel: '非流水線・皮膚科專科',
+        pipelineBadge: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        location: '釜山站／西面・海雲台商圈（中文官方服務）',
+        rating: '4.8 ★（海報價已含 10% 稅、無隱藏稅金）',
+        highlights: '最大特色是價目表全數為「含稅實付價」！Potenza 套餐均含一次性探頭，且提供少見的「唾液腺肉毒」與「V線皮膚肉毒」。',
+        surchargeNote: '海報價已含稅。若另需無痛麻醉 +16.5萬、睡眠麻醉 +33萬、DEEP-SONO +22萬、指定代表院長 +44萬（含稅）。',
+        microneedleSingle: [
+          { name: '黃金微針 Potenza N 針頭（全臉・已含探頭費）', base: Math.round(440000 / 1.1), taxedOverride: 440000, tag: '含稅含探頭' }
+        ],
+        microneedleCombo: [
+          { name: '黃金微針 Potenza 泵吸探頭 + 喬雅露水光 3cc（已含探頭）', base: Math.round(660000 / 1.1), taxedOverride: 660000, tag: '含稅全包特惠' },
+          { name: '全臉痘印複合疤痕治療 + Juvelook 喬雅露', base: Math.round(990000 / 1.1), taxedOverride: 990000 }
+        ],
+        lifting: [
+          { name: 'Density 電波拉提 600發', base: Math.round(1650000 / 1.1), taxedOverride: 1650000 },
+          { name: 'Density Alpha Tip 探頭 300發', base: Math.round(1210000 / 1.1), taxedOverride: 1210000 },
+          { name: 'Density Alpha Tip 600發 + LDM + Trinity 嫩膚', base: Math.round(1980000 / 1.1), taxedOverride: 1980000, tag: '贈50萬管理' },
+          { name: '美版超音波刀二代 400發 + Density 電波 600發', base: Math.round(2970000 / 1.1), taxedOverride: 2970000, tag: '頂規雙波' }
+        ],
+        jawline: [
+          { name: '微波緊緻 Onda 10KJ（單次體驗）', base: Math.round(140000 / 1.1), taxedOverride: 140000 },
+          { name: '微波緊緻 Onda 60KJ（1次・65折活動）', base: Math.round(550000 / 1.1), taxedOverride: 550000, tag: '下顎線主力' },
+          { name: '微波緊緻 Onda 80KJ / 100KJ', base: Math.round(660000 / 1.1), taxedOverride: 660000, note: '100KJ 含稅 77萬' }
+        ],
+        botox: [
+          { name: '咀嚼肌肉毒（韓國產 / 德國西馬 / 美國保妥適）', base: Math.round(77000 / 1.1), taxedOverride: 77000, note: '含稅：韓7.7萬 / 德15.4萬 / 美33萬' },
+          { name: '唾液腺肉毒（改善耳下雙下巴腺體肥大）', base: Math.round(154000 / 1.1), taxedOverride: 154000, tag: '特色小臉針', note: '含稅：韓15.4萬 / 德30.8萬' },
+          { name: '皮膚緊緻肉毒（以 V 線為基準・1cc）', base: Math.round(275000 / 1.1), taxedOverride: 275000, note: '含稅：韓27.5萬 / 德44萬' }
+        ]
+      },
+      {
+        id: 'lizon',
+        name: 'LIZON CLINIC 西面店',
+        krName: '리즈온의원 서면점',
+        pipelineType: 'non-pipeline',
+        pipelineLabel: '非流水線・12月聖誕專享',
+        pipelineBadge: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        location: '西面站 9 號出口旁（成源醫療大廈 15 樓）',
+        rating: '4.8 ★（12月聖誕限定＆新客初見禮公開）',
+        highlights: '12 月聖誕＆新客活動超豐富！美版音波二代 300發 99萬、Potenza+外泌體 5cc+LDM 45.9萬、咬肌+唾液腺肉毒雙效組合僅 15 萬。',
+        surchargeNote: '海報標註「價格不含 10% 附加稅」；新客初見禮活動期間 12.01-12.31。',
+        microneedleSingle: [
+          { name: 'Potenza 黃金微針（新客初見禮）', base: 190000 }
+        ],
+        microneedleCombo: [
+          { name: 'Potenza 黃金微針 + 外泌體 5cc + LDM（新客初見禮）', base: 459000, tag: '高CP修復組合' },
+          { name: 'Potenza 黃金微針 + Juvelook 6cc (1瓶) + 小氣泡 + 鎮靜', base: 540000, tag: '整瓶6cc超足量' },
+          { name: 'Potenza 黃金微針 + 麗珠蘭黑盒 4cc + The Toxin 皮膚肉毒 1cc + 鎮靜', base: 650000, note: '改麗珠蘭HB紅盒4cc為 75萬' }
+        ],
+        lifting: [
+          { name: '美國音波二代 300發 / 600發 + LDM', base: 990000, tag: '二代99萬特惠', note: '600發+LDM 180萬' },
+          { name: '美國音波二代 300發 + ONDA 30kJ + LDM', base: 1200000, note: '二代600發+ONDA 60kJ+LDM 210萬' },
+          { name: '鳳凰電波 FLX 600發 + ONDA 30kJ + LDM', base: 2200000, note: 'FLX 600發+美音二代300發+LDM 270萬' },
+          { name: 'Coolphase 600發 + LHALA 煥膚 + LDM + 除皺肉毒 3部位', base: 890000 }
+        ],
+        jawline: [
+          { name: 'InMode FX 12分鐘 + Acu 溶脂針 4cc（單部位）', base: 140000, tag: '12月聖誕雙效' },
+          { name: 'V-RO 線型 400發 + 筆型 2000發 + Nabota 咬肌肉毒 50U', base: 330000, tag: 'V臉全套特惠' },
+          { name: '海芙音波 Universe 1000發 + Lizfit 脂肪分解注射 4cc', base: 450000 },
+          { name: '臉部 ONDA 60kJ + LDM（新客初見禮）', base: 590000, note: 'ONDA 90kJ + Acu溶脂8cc + LDM 79萬' }
+        ],
+        botox: [
+          { name: 'The Toxin 咬肌肉毒 50U + 唾液腺肉毒 50U（12月聖誕組合）', base: 150000, tag: '雙部位小臉神針' },
+          { name: '特殊部位肉毒 2部位（腮腺／下頜下腺／顳肌）', base: 180000 },
+          { name: '全臉皮膚肉毒 + 鎮靜管理', base: 220000 }
+        ]
+      },
+      {
+        id: 'jryn',
+        name: 'JRYN 皮膚科',
+        krName: '제이린의원',
+        pipelineType: 'non-pipeline',
+        pipelineLabel: '非流水線・院長客製規劃',
+        pipelineBadge: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        location: '西面站 Samjung Tower（三政塔）4 樓',
+        rating: '4.8 ★（Google 評論破千則高分）',
+        highlights: '附設專業肌膚檢測儀，中文室長全程陪同，適合同時想治療毛孔痘疤與複合式拉提的旅客。',
+        surchargeNote: '活動套餐（如 39 萬組合）通常不含一次性探頭費，現場依探頭類型加收約 10~15 萬韓元。',
+        microneedleSingle: [
+          { name: 'Potenza 黃金微針（一般探頭・含探頭）', base: 149000 },
+          { name: 'Potenza 黃金微針（Pump 導入探頭・含探頭）', base: 249000 }
+        ],
+        microneedleCombo: [
+          { name: '麗珠蘭 2cc + 喬雅露 2cc + Potenza 套餐（探頭另計）', base: 390000, tag: '高人氣複合餐', note: '加探頭約 49~54萬' },
+          { name: 'Potenza 導入探頭 + 麗珠蘭黑盒 2cc 客製組合', base: 450000 }
+        ],
+        lifting: [
+          { name: '美版超音波刀 Ultherapy 300發（正品認證）', base: 990000 },
+          { name: '熱瑪吉 FLX 300發 / 600發', base: 1290000, note: '600發約 239萬' },
+          { name: '韓版海芙音波 300發 / 600發', base: 190000, note: '600發約 35萬' }
+        ],
+        jawline: [
+          { name: '鈦提升 Titanium 40KJ / 60KJ', base: 390000, note: '60KJ 約 55萬' },
+          { name: 'Inmode FX + FORMA 雙模式全臉', base: 220000 },
+          { name: '輪廓針 + 下顎線緊緻肉毒組合', base: 150000 }
+        ],
+        botox: [
+          { name: '韓國國產咀嚼肌肉毒 50U', base: 29000 },
+          { name: '德國 Xeomin 咀嚼肌肉毒 50U', base: 89000 },
+          { name: '全臉皮膚緊緻肉毒', base: 149000 }
+        ]
+      },
+      {
+        id: 'wannabe',
+        name: 'WANNA BE CLINIC',
+        krName: '워너비의원 부산서면',
+        pipelineType: 'semi-pipeline',
+        pipelineLabel: '半流水線・初診＆聖誕雙優惠',
+        pipelineBadge: 'bg-sky-100 text-sky-800 border-sky-200',
+        location: '西面站商圈核心地段（步行約 3 分鐘）',
+        rating: '4.8 ★（初診與 12 月聖誕海報價極殺）',
+        highlights: '初次到院活動超划算：Potenza(含探頭)+Juvelook 3cc+LDM 僅 29.9萬、InMode 雙模式 7萬；12月聖誕限定美音二代 300發+咬肌肉毒只要 99萬！',
+        surchargeNote: '海報標註「*價格不含 10% 附加稅」；初次到院活動僅限初診顧客、每個項目限用 1 次。',
+        microneedleSingle: [
+          { name: 'Potenza 黃金微針（請參考下方含探頭超值組合）', base: 200000 }
+        ],
+        microneedleCombo: [
+          { name: 'Potenza 黃金微針（含探頭）+ Juvelook 3cc + LDM（初診限定）', base: 299000, tag: '初診全包神價' },
+          { name: 'Potenza 黃金微針 + 麗珠蘭 2cc + 水光 2cc + LDM 護理（12月聖誕）', base: 490000, tag: '聖誕雙水光餐' },
+          { name: '麗珠蘭黑盒 2cc + 基礎水光 2cc（初診限定）', base: 250000 }
+        ],
+        lifting: [
+          { name: '美國音波二代 300發 + 咬肌肉毒（12月聖誕限定寵愛）', base: 990000, tag: '聖誕主打99萬' },
+          { name: '韓版音波拉提 Shurink 300發（初診限定）', base: 90000, note: '眼周100發 3萬' },
+          { name: '海芙音波 Universe 600發 + Volnewmer 300發 + LDM 護理', base: 690000 },
+          { name: '鳳凰電波 FLX 600發（初診限定）', base: 1890000, note: '聖誕套餐 FLX 600發+Re2O+LDM 260萬' }
+        ],
+        jawline: [
+          { name: 'InMode FX + Forma 下半臉（初診限定）', base: 70000, tag: '7萬體驗雙模式' },
+          { name: 'EVE Titan 鈦提升 + Juvelook 黑瓶膠原 2cc（12月聖誕）', base: 390000 },
+          { name: 'Power InMode 雙模式 + Power 輪廓針 10cc + 耳下/下頜唾液腺肉毒', base: 490000, tag: '頑固雙下巴全餐' },
+          { name: '輪廓注射 6cc / 加強版輪廓注射 6cc（初診限定）', base: 30000, note: '加強版 5萬' }
+        ],
+        botox: [
+          { name: '韓產咬肌肉毒（初診限定）', base: 10000, tag: '1萬初診價' },
+          { name: '咬肌肉毒（Coretox / 德國西馬・12月聖誕）', base: 49000, note: '德國西馬 12萬（加強版 9萬/23萬）' },
+          { name: '唾液腺肉毒（Coretox / 德國西馬・12月聖誕）', base: 69000, note: '德國西馬 15萬（加強版 11萬/28萬）' },
+          { name: '韓產全臉皮膚肉毒（初診限定）', base: 50000, note: '聖誕 Coretox 12.9萬 / 德國西馬 25萬' }
+        ]
+      },
+      {
+        id: 'banobagi',
+        name: '佰諾佰琪 BANOBAGI 釜山',
+        krName: '바노바기의원 부산',
+        pipelineType: 'semi-pipeline',
+        pipelineLabel: '半流水線・大型醫院體系',
+        pipelineBadge: 'bg-sky-100 text-sky-800 border-sky-200',
+        location: '西面站商圈核心地段（大型獨棟／多層診療空間）',
+        rating: '4.7 ★（韓國老牌知名整形皮膚體系）',
+        highlights: '首爾總院級醫師團隊駐診，針劑與儀器耗材原廠認證嚴格，適合重視品牌安全性與專科醫師操作的人。',
+        surchargeNote: '外國人活動價與韓國本地活動略有區隔，建議預約前先透過官方中文 LINE 確認當月活動碼。',
+        microneedleSingle: [
+          { name: 'Potenza 黃金微針全臉單次（含探頭）', base: 390000 }
+        ],
+        microneedleCombo: [
+          { name: 'Potenza（含 Pump 導入探頭）+ 麗珠蘭黑盒 2cc / PDRN', base: 590000, tag: '專科院長親打' },
+          { name: 'Potenza 導入探頭 + 喬雅露 Juvelook 藍瓶', base: 550000 }
+        ],
+        lifting: [
+          { name: '美版超音波刀 Ultherapy 300發 + 鎮定管理', base: 1150000 },
+          { name: '熱瑪吉 FLX 600發（原廠認證）', base: 2450000 },
+          { name: '韓版海芙音波 300發 / 600發', base: 250000, note: '600發約 45萬' }
+        ],
+        jawline: [
+          { name: 'Inmode FX + FORMA 雙模式輪廓緊緻', base: 250000 },
+          { name: '鈦提升 Titanium 60KJ', base: 590000 },
+          { name: '佰諾佰琪專屬輪廓溶脂針 + 下顎線肉毒', base: 180000 }
+        ],
+        botox: [
+          { name: '韓國國產咀嚼肌肉毒 50U', base: 39000 },
+          { name: '德國 Xeomin 咀嚼肌肉毒 50U', base: 110000 },
+          { name: '美國保妥適 Botox 咀嚼肌 50U', base: 180000 }
+        ]
+      },
+      {
+        id: 'dday',
+        name: 'DDAY 醫美診所',
+        krName: '디데이의원',
+        pipelineType: 'semi-pipeline',
+        pipelineLabel: '半流水線・開幕＆初訪極殺',
+        pipelineBadge: 'bg-sky-100 text-sky-800 border-sky-200',
+        location: '南浦總店（南浦站 1 號出口 2 分鐘・可免費寄放行李）＆西面旗艦店',
+        rating: '4.8 ★（美版音波一代/二代全場最低價）',
+        highlights: '美版音波一代 300發+LDM 僅 66 萬、二代 300發+LDM 僅 77 萬！南浦總店提供免費行李寄放，排在抵韓第一天或回國前超順路。',
+        surchargeNote: '初訪問優惠每人限用一次；POTENZA 12 萬為未含探頭價格，現場加購探頭約 15~25 萬韓元。',
+        microneedleSingle: [
+          { name: 'POTENZA 黃金微針（⚠️ 未含一次性探頭）', base: 120000, note: '現場加探頭總價約 27~37萬' }
+        ],
+        microneedleCombo: [
+          { name: '自由配：POTENZA（含探頭估）+ 麗珠蘭 NEW ARTI 2.5cc（6.9萬）', base: 369000, tag: '超省自由配' },
+          { name: '自由配：POTENZA（含探頭估）+ EXOSOME 外泌體 3cc（14.9萬）', base: 449000 }
+        ],
+        lifting: [
+          { name: '美版超音波刀一代 300發 + LDM 管理（開幕優惠）', base: 660000, tag: '全場最殺美音' },
+          { name: '美版超音波刀二代 300發 + LDM 管理（開幕優惠）', base: 770000, tag: '二代全場最低' }
+        ],
+        jawline: [
+          { name: 'ONDA 超微波 30KJ 起施作（開幕價 4.9萬/10KJ）', base: 147000, tag: '小臉消脂神機', note: '初訪價 5.5萬/10KJ' },
+          { name: '鈦提升 30KJ 起施作（7.7萬/10KJ）', base: 231000 },
+          { name: 'INMODE FX 模式（一部位體驗價）', base: 9900 },
+          { name: '輪廓針 6cc / Slim 注射 6cc', base: 30000, note: 'Slim 5萬' },
+          { name: '全臉緊緻肉毒（韓國 Newlux / 德國淨優明）', base: 39000, note: '德國 9.9萬' }
+        ],
+        botox: [
+          { name: '韓國 Newlux 咀嚼肌肉毒（初訪體驗）', base: 9900, tag: '銅板體驗價' },
+          { name: '韓國 Coretox 咀嚼肌肉毒（抗藥性低）', base: 49000 },
+          { name: '德國淨優明 Xeomin / 美國保妥適 Botox 咀嚼肌', base: 99000, note: '美國 15.9萬' }
+        ]
+      },
+      {
+        id: 'drevers',
+        name: 'Dr. Evers 愛膚師（西面店）',
+        krName: '닥터에버스 서면점',
+        pipelineType: 'pipeline',
+        pipelineLabel: '大型連鎖流水線・新客超殺價',
+        pipelineBadge: 'bg-amber-100 text-amber-800 border-amber-200',
+        location: '西面站商圈（釜山西面門市專屬優惠）',
+        rating: '4.7 ★（新客體驗特價公開・主打 COOLSONIQ）',
+        highlights: '新客體驗價驚人：Potenza黃金微針+外泌體+LED+面膜（明確含探頭）僅 15.9 萬！韓產咬肌肉毒新客僅 9,000 韓元，且直接主打 COOLSONIQ。',
+        surchargeNote: '海報標註「附加稅另計」；新客體驗特價各項目僅可使用 1 次，平假日皆適用。',
+        microneedleSingle: [
+          { name: 'Potenza 黃金微針（請直接選下方含探頭＋外泌體新客價）', base: 159000 }
+        ],
+        microneedleCombo: [
+          { name: 'Potenza 黃金微針 RF + 外泌體 + LED 再生雷射 + 鎮靜面膜（*含探頭費用）', base: 159000, tag: '全場含探頭最低價' },
+          { name: '單加水光針（新客）：麗珠蘭黑盒 2cc + 鎮靜面膜', base: 139000, note: 'Juvelook藍瓶2cc + 麗珠蘭PDRN 2cc 16.9萬' }
+        ],
+        lifting: [
+          { name: 'COOLSONIQ 無痛海芙音波 1,000發 / 5,000發 / 10,000發', base: 190000, tag: '無痛新款音波', note: '5,000發 89萬 / 10,000發 159萬' },
+          { name: '美版音波第 2 代 100發（新客體驗價）', base: 230000, note: '常態價 100發 33萬 / 600發 169萬' },
+          { name: '無雙電波 DENSITY（Boost探頭 300發 / Alpha探頭 300發）', base: 690000, note: 'Alpha 300發 99萬 / 600發 179萬' },
+          { name: '鳳凰電波 Thermage FLX 300發 / 600發', base: 1200000, note: '600發 210萬' }
+        ],
+        jawline: [
+          { name: 'ONDA 拉提 10,000J（新客體驗價）', base: 49000, note: '常態 50,000J 35萬 / 100,000J 50萬' },
+          { name: 'InMode FX 全臉 / FORMA 全臉（新客體驗價）', base: 59000, note: 'FORMA 6.9萬；常態 FORMA+FX 全臉 17.9萬' },
+          { name: '塑身溶脂針一般容量（新客體驗價）', base: 39000, note: '一般塑身方案(輪廓針)新客僅 9,000 韓元' },
+          { name: 'V 臉輪廓肉毒（下巴50u + 唾液腺50u + 下顎線緊緻肉毒）', base: 79000, tag: '三合一V臉針', note: 'Coretox 15.9萬' }
+        ],
+        botox: [
+          { name: '咀嚼肌肉毒 50U（新客體驗價：韓國產 / Coretox / 德國西馬 / 美國保妥適）', base: 9000, tag: '9千新客價', note: 'Coretox 3.9萬 / 德國 6.9萬 / 美國 13.9萬' },
+          { name: '咀嚼肌肉毒 50U（一般常態優惠價）', base: 15000, note: 'Coretox 4.5萬 / 德國 7.9萬 / 美國 14.9萬' },
+          { name: '唾液腺／顳肌肉毒 50U（韓國產 / Coretox / 德國西馬）', base: 29000, note: 'Coretox 6.9萬 / 德國 13.9萬' }
+        ]
+      },
+      {
+        id: 'vands',
+        name: '本思醫院 Vands Clinic',
+        krName: '밴스의원 부산/남포',
+        pipelineType: 'pipeline',
+        pipelineLabel: '大型連鎖流水線・高翻桌率',
+        pipelineBadge: 'bg-amber-100 text-amber-800 border-amber-200',
+        location: '西面店（西面路 48-2）＆南浦店（BIFF 廣場旁）',
+        rating: '4.5 ★（品項最齊全、體驗價極低）',
+        highlights: '全韓超大型連鎖體系，儀器與針劑耗材流動極快，初體驗單項價格非常便宜，西面與南浦都有分店。',
+        surchargeNote: '尖峰時段（週末或下午）人潮較多、等待時間較長，建議預約早上開門第一批時段。',
+        microneedleSingle: [
+          { name: 'Potenza 黃金微針單次體驗價（一般探頭）', base: 180000 }
+        ],
+        microneedleCombo: [
+          { name: 'Potenza（Pump 導入探頭）+ 麗珠蘭黑盒 2cc / PDRN', base: 450000, note: '依當月活動約 39~55萬' },
+          { name: 'Potenza + 水光／外泌體安瓶導入套餐', base: 390000 }
+        ],
+        lifting: [
+          { name: '韓版海芙音波 300發 / 600發', base: 200000, note: '600發約 38萬' },
+          { name: '美版超音波刀 Ultherapy 300發', base: 1200000 },
+          { name: '韓版電波 Oligio 300發 / 600發', base: 590000, note: '600發約 99萬' }
+        ],
+        jawline: [
+          { name: 'Inmode FX 單模式體驗 / 雙模式全臉', base: 69000, note: '雙模式約 19萬' },
+          { name: '鈦提升 Titanium 40KJ / 60KJ', base: 390000, note: '60KJ 約 55萬' },
+          { name: '輪廓溶脂針 + 下顎線緊緻肉毒', base: 99000 }
+        ],
+        botox: [
+          { name: '韓國國產咀嚼肌肉毒 50U（初體驗價）', base: 19000 },
+          { name: '韓國 Coretox 咀嚼肌肉毒 50U', base: 55000 },
+          { name: '德國 Xeomin 咀嚼肌肉毒 50U', base: 110000 }
+        ]
+      }
+    ];
+const CCAT=[['microneedle','黃金微針・水光套餐',c=>[...c.microneedleSingle.map(x=>({...x,g:'單打'})),...c.microneedleCombo.map(x=>({...x,g:'套餐'}))]],['lifting','電音波拉提',c=>c.lifting],['jawline','小臉下顎線',c=>c.jawline],['botox','肉毒',c=>c.botox]];
+const CPIPE=[['all','全部 10 家'],['non-pipeline','💎 非流水線'],['semi-pipeline','⚖️ 半流水線'],['pipeline','⚡ 大型流水線']];
+let ctax='base',cpipe='all',ccat='microneedle';const csel=new Set();
+const ckrw=it=>ctax==='taxed'?(it.taxedOverride||Math.round(it.base*1.1)):it.base;
+const cfmt=it=>{const k=ckrw(it);return `<b>₩${k.toLocaleString()}</b> <span class="meta">≈ NT$${Math.round(k*rate()).toLocaleString()}</span>`};
+const cItems=c=>CCAT.flatMap(([k,,f])=>f(c).map((x,i)=>({...x,uid:c.id+'-'+k+'-'+i})));
+function renderClinic(){
+ $('#ctax').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===ctax));
+ $('#cpipe').innerHTML=CPIPE.map(([k,l])=>`<button data-p="${k}" class="${k===cpipe?'on':''}">${l}</button>`).join('');
+ $('#ccat').innerHTML=CCAT.map(([k,l])=>`<button data-c="${k}" class="${k===ccat?'on':''}">${l}</button>`).join('');
+ $('#cnote').innerHTML=ccat==='lifting'?`<div class="card warn"><b>怕痛想做海芙：</b>Dr.Evers 主打 COOLSONIQ 無痛音波（1,000 發 19 萬、5,000 發 89 萬、10,000 發 159 萬，未稅）。其他小臉替代：AOS 海芙 300 發 9.9 萬、WANNA BE Shurink 300 發 9 萬、DDAY ONDA 30kJ 14.7 萬。</div>`:ccat==='microneedle'?`<div class="card warn"><b>黃金微針推薦：</b>CP 值（含探頭）首選 Dr.Evers 新客 Potenza＋外泌體 15.9 萬、WANNA BE 初診 Potenza＋Juvelook 3cc＋LDM 29.9 萬；想要院長 1 對 1：AOS Potenza＋喬雅露 2cc 33 萬、LIZON Potenza＋外泌體 5cc＋LDM 45.9 萬、FILLSTOX Virtue RF＋水光全包 60 萬。</div>`:'';
+ const q=$('#cq').value.trim().toLowerCase();const f=CCAT.find(x=>x[0]===ccat)[2];
+ $('#clist').innerHTML=CLN.filter(c=>cpipe==='all'||c.pipelineType===cpipe).map(c=>{
+  const its=f(c).filter(it=>!q||(it.name+(it.note||'')).toLowerCase().includes(q));
+  if(q&&!its.length)return '';
+  return `<details class="card"${q?' open':''}><summary><b>${esc(c.name)}</b> <span class="tag">${esc(c.pipelineLabel)}</span></summary>
+  <p class="meta">${esc(c.krName)}・📍${esc(c.location)}・${esc(c.rating)}</p><p class="d">${esc(c.highlights)}</p><p class="cm">${esc(c.surchargeNote)}</p>
+  <ul class="it">${its.map(it=>`<li>${it.g?`<span class="tag">${it.g}</span>`:''}${esc(it.name)}${it.tag?` <span class="tag" style="background:#fde2e4;color:#be123c">${esc(it.tag)}</span>`:''}<div>${cfmt(it)}</div>${it.note?`<p class="meta">${esc(it.note)}</p>`:''}</li>`).join('')}</ul>
+  <div class="src"><a href="https://map.naver.com/p/search/${encodeURIComponent(c.krName)}" target="_blank" rel="noopener">Naver 地圖</a> <a href="https://www.google.com/maps/search/${encodeURIComponent(c.krName)}" target="_blank" rel="noopener">Google 地圖</a></div></details>`}).join('')||'<p class="meta">找不到符合的療程。</p>';
+ if(!$('#ccl').options.length){$('#ccl').innerHTML=CLN.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');$('#ccl').value='lizon'}
+ const c=CLN.find(x=>x.id===$('#ccl').value);
+ $('#citems').innerHTML=cItems(c).map(it=>`<label class="chk" style="display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line)"><input type="checkbox" style="width:22px;min-height:22px;margin-top:3px" data-u="${it.uid}"${csel.has(it.uid)?' checked':''}><span style="flex:1">${esc(it.name)}<br>${cfmt(it)}</span></label>`).join('');
+ cTotal();
+}
+function cTotal(){const c=CLN.find(x=>x.id===$('#ccl').value);let k=0,n=0;cItems(c).forEach(it=>{if(csel.has(it.uid)){k+=ckrw(it);n++}});
+ $('#ctot').innerHTML=`已選 ${n} 項：₩${k.toLocaleString()}（≈ NT$${Math.round(k*rate()).toLocaleString()}）${ctax==='base'?'<span class="meta">（未稅，結帳另加 10%）</span>':''}`}
+$('#ctax').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ctax=b.dataset.t;renderClinic()});
+$('#cpipe').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cpipe=b.dataset.p;renderClinic()});
+$('#ccat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ccat=b.dataset.c;renderClinic()});
+$('#cq').addEventListener('input',renderClinic);
+$('#ccl').addEventListener('change',()=>{csel.clear();renderClinic()});
+$('#citems').addEventListener('change',e=>{const u=e.target.dataset.u;if(!u)return;e.target.checked?csel.add(u):csel.delete(u);cTotal()});
+$('#creset').addEventListener('click',()=>{csel.clear();renderClinic()});
+
+/* ===== 共用狀態（記帳、清單、匯率） ===== */
+const DEF_RATE=0.0222;  // 1 韓元約多少台幣，連不上網路時才用
+let st=Object.assign({names:['我','鈺淳'],checks:{},shop:[],rate:0},LS.get('state',{}));
+if(st.names[1]==='旅伴')st.names[1]='鈺淳';
+let exps=LS.get('exps',[]);
+let live=LS.get('live',null);   // {r, t, src}  r = 1 韓元 = ? 台幣
+const rate=()=>+st.rate>0?+st.rate:(live&&+live.r>0?+live.r:DEF_RATE);
+const nt=y=>Math.round(y*rate());
+const fmt=n=>Math.round(n).toLocaleString('zh-TW');
+let stT;function saveSt(){LS.set('state',st);clearTimeout(stT);stT=setTimeout(()=>push({action:'state',state:st}),800)}
+
+/* ===== 匯率 ===== */
+function conv(){const j=+$('#krw').value||0;$('#twd').textContent='NT$ '+fmt(nt(j));const t=+$('#twdin').value||0;$('#krwout').textContent='₩ '+fmt(t/rate())}
+function renderWon(){
+ $('#rate').value=+st.rate>0?(1/st.rate).toFixed(2):'';
+ $('#rate').placeholder=(1/rate()).toFixed(2);
+ const per=(1/rate()).toFixed(1),k=Math.round(rate()*1000);
+ $('#tip1').textContent=k;$('#tip2').textContent=k;$('#tip3').textContent=fmt(15*k);
+ $('#rateline').textContent=+st.rate>0?`使用你設定的匯率：1 台幣 = ${per} 韓元（₩1,000 ≈ NT$ ${(rate()*1000).toFixed(1)}）`:live?`即時匯率：1 台幣 = ${per} 韓元（₩1,000 ≈ NT$ ${(rate()*1000).toFixed(1)}，${live.t} 更新）`:`暫時抓不到即時匯率，先用 1 台幣 = ${per} 韓元`;
+ $('#qk').innerHTML=[1000,3000,5000,10000,15000,30000,50000,100000,300000].map(v=>`<button class="btn" data-v="${v}">₩${fmt(v)}</button>`).join('');
+ const P=[1000,2000,3000,5000,8000,10000,12000,15000,20000,25000,30000,40000,50000,70000,100000,200000,500000,1000000];
+ const h=P.length/2;let r='';for(let i=0;i<h;i++)r+=`<tr><td class="n">₩${fmt(P[i])}</td><td class="n">${fmt(nt(P[i]))}</td><td class="n">₩${fmt(P[i+h])}</td><td class="n">${fmt(nt(P[i+h]))}</td></tr>`;
+ $('#ptab tbody').innerHTML=r;conv();
+}
+$('#krw').addEventListener('input',conv);$('#twdin').addEventListener('input',conv);
+$('#qk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#krw').value=b.dataset.v;conv()});
+let rt;$('#rate').addEventListener('input',()=>{const v=+$('#rate').value;if(!(v>0))return;st.rate=1/v;clearTimeout(rt);rt=setTimeout(()=>{saveSt();renderWon();renderMoney();renderBuy();renderWant()},600)});
+$('#rateReset').addEventListener('click',()=>{st.rate=0;saveSt();renderWon();renderMoney();renderBuy();renderWant()});
+async function getRate(){
+ const done=(r,t,src)=>{live={r,t,src};LS.set('live',live);renderWon();renderMoney();renderBuy();renderWant()};
+ try{const j=await (await fetch('https://open.er-api.com/v6/latest/KRW')).json();
+  if(j.result==='success'&&j.rates&&j.rates.TWD){const d=new Date(j.time_last_update_unix*1000);return done(j.rates.TWD,(d.getMonth()+1)+'/'+d.getDate(),'er-api')}}catch(e){}
+ try{const j=await (await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/krw.json')).json();
+  if(j.krw&&j.krw.twd){const p=String(j.date).split('-');return done(j.krw.twd,(+p[1])+'/'+(+p[2]),'currency-api')}}catch(e){}
+ renderWon();
+}
+
+/* ===== 天氣（Open-Meteo） ===== */
+const LOC=[['廣安里',35.1532,129.1186],['海雲台',35.1587,129.1604],['機張',35.1960,129.2130],['南浦',35.0979,129.0327],['西面',35.1579,129.0594]];
+const WXD=[['2026-12-31','海雲台・廣安里（跨年夜）',0],['2027-01-01','機張・Centum',2],['2027-01-02','甘川・影島・南浦',3],['2027-01-03','西面・田浦',4],['2027-01-04','西面・金海機場',4]];
+const WC=c=>c===0?['☀️','晴']:c===1?['🌤','大致晴朗']:c===2?['⛅','晴時多雲']:c===3?['☁️','陰天']:c<=48?['🌫','有霧']:c<=57?['🌦','毛毛雨']:c<=61?['🌦','小雨']:c<=63?['🌧','下雨']:c<=67?['🌧','大雨']:c<=77?['🌨','下雪']:c<=80?['🌦','短暫陣雨']:c<=82?['🌧','陣雨']:['⛈','雷雨'];
+const md=d=>{const p=d.split('-');return (+p[1])+'/'+(+p[2])};
+// 穿搭建議：依體感最低溫、最高溫、風、雨
+function outfit(hi,lo,wind,pr,d){
+ let s=lo<=-5?'羽絨外套（長版更好）＋發熱衣＋毛衣，毛帽、圍巾、手套、暖暖包都要':lo<=0?'羽絨外套＋發熱衣＋毛衣或刷毛，圍巾、手套':lo<=5?'厚大衣或輕羽絨＋發熱衣＋長袖':'大衣或厚外套＋長袖';
+ if(hi>=10)s+='；中午在室內（百貨、汗蒸幕）會熱，穿洋蔥式好穿脫';
+ if(wind>=25)s+='；風大，外套要擋風，口罩擋臉';
+ if(pr>=50)s+='；帶摺傘、防水的鞋';
+ if(d==='2026-12-31')s+='；跨年夜要在海邊站好幾個小時，穿最厚的、貼暖暖包';
+ return s}
+function renderWx(W){
+ const t=today();
+ if(W&&W[0]&&W[0].current){const c=W[0].current,[ic,tx]=WC(c.weather_code);
+  $('#wxnow').innerHTML=`<div class="meta">廣安里現在</div><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="big">${Math.round(c.temperature_2m)}°C</div><div style="font-size:20px;font-weight:700">${ic} ${tx}</div><div class="meta">體感 ${Math.round(c.apparent_temperature)}°C・風速 ${Math.round(c.wind_speed_10m)} km/h</div></div>`}
+ else $('#wxnow').innerHTML='<p class="meta">暫時抓不到天氣資料，請稍後再開一次，或用下方連結查。</p>';
+ $('#wlist').innerHTML=WXD.map(([d,name,li])=>{
+  const dl=W&&W[li]&&W[li].daily;const i=dl?dl.time.indexOf(d):-1;
+  const link=`<a href="https://www.google.com/search?q=${encodeURIComponent('釜山 '+LOC[li][0]+' 天氣 '+md(d))}">Google 天氣 ↗</a>`;
+  if(i<0){const av=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8)-15);
+   return `<div class="card"><h3>${md(d)}｜${name}</h3><p class="meta">${av.getMonth()+1}/${av.getDate()} 左右開始看得到預報</p><p class="meta">平年：白天約 6–9°C、早晚約 0°C，海邊風大</p><p class="cm">👕 ${outfit(8,-3,25,0,d)}</p>${link}</div>`}
+  const [ic,tx]=WC(dl.weather_code[i]);const pr=dl.precipitation_probability_max[i];const lo=Math.round(dl.apparent_temperature_min[i]);
+  return `<div class="card"${d===t?' style="outline:3px solid var(--coral)"':''}><h3>${md(d)}｜${name}${d===t?'（今天）':''}</h3><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:6px 0"><span style="font-size:28px">${ic}</span><b style="font-size:26px;color:var(--sea)">${Math.round(dl.temperature_2m_max[i])}° / ${Math.round(dl.temperature_2m_min[i])}°</b><span>${tx}</span></div><p class="meta">體感最低 ${lo}°C・降雨機率 ${pr??'—'}%・最大風速 ${Math.round(dl.wind_speed_10m_max[i])} km/h${pr>=50?'・記得帶傘':''}${lo<=0?'・很冷，羽絨＋帽子手套':''}${dl.wind_speed_10m_max[i]>=25?'・風大，海邊更冷':''}</p><p class="cm">👕 ${outfit(dl.temperature_2m_max[i],lo,dl.wind_speed_10m_max[i],pr||0,d)}</p>${link}</div>`}).join('');
+}
+async function getWx(){
+ const c=LS.get('wx',null);if(c){renderWx(c.W);$('#wxst').textContent=`上次更新：${c.t}`}else renderWx(null);
+ try{const u='https://api.open-meteo.com/v1/forecast?latitude='+LOC.map(x=>x[1]).join(',')+'&longitude='+LOC.map(x=>x[2]).join(',')+'&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16';
+  let W=await (await fetch(u)).json();if(!Array.isArray(W))W=[W];if(!W[0]||!W[0].daily)throw 0;
+  const n=new Date(),t=(n.getMonth()+1)+'/'+n.getDate()+' '+pad(n.getHours())+':'+pad(n.getMinutes());
+  LS.set('wx',{W,t});renderWx(W);$('#wxst').textContent=`已更新：${t}（每次打開網頁會自動更新）`;
+ }catch(e){if(!c)$('#wxst').textContent='暫時抓不到天氣資料，請確認有網路再重新打開。'}
+}
+
+/* ===== 記帳 ===== */
+const CATS=['餐飲','交通','購物','伴手禮','美妝・藥局','醫美','門票・體驗','住宿','其他'];
+$('#ec').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+$('#ed').innerHTML=DAYS.map(x=>`<option value="${x.d}">${x.l}</option>`).join('')+'<option value="pre">出發前</option>';
+const ti=DAYS.findIndex(x=>x.d===today());if(ti>=0)$('#ed').value=DAYS[ti].d;
+function bars(m){const mx=Math.max(1,...m.map(x=>x[1]));return m.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><div style="background:var(--chip);border-radius:5px"><div class="bar" style="width:${v/mx*100}%"></div></div><span class="price">₩${fmt(v)}</span></div>`).join('')}
+function renderMoney(){
+ $('#ew').innerHTML=st.names.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join('');
+ $('#n0').value=st.names[0];$('#n1').value=st.names[1];
+ const L=[...exps].sort((a,b)=>(b.date+b.ts).localeCompare(a.date+a.ts));
+ const tot=L.reduce((s,e)=>s+(+e.amt||0),0);
+ const cash=L.filter(e=>e.pay==='現金').reduce((s,e)=>s+(+e.amt||0),0);
+ $('#kpi').innerHTML=`<div>全程總花費<b>₩${fmt(tot)}</b><span class="meta">約 NT$ ${fmt(nt(tot))}</span></div><div>每人平均<b>₩${fmt(tot/2)}</b><span class="meta">約 NT$ ${fmt(nt(tot/2))}</span></div><div>現金支出<b>₩${fmt(cash)}</b><span class="meta">${L.length} 筆</span></div>`;
+ const dl={pre:'出發前'};DAYS.forEach(x=>dl[x.d]=x.l);
+ const by=(f)=>{const m={};L.forEach(e=>{const k=f(e);m[k]=(m[k]||0)+(+e.amt||0)});return Object.entries(m)};
+ $('#byday').innerHTML=L.length?bars(['pre',...DAYS.map(x=>x.d)].map(d=>[dl[d],by(e=>e.date).find(x=>x[0]===d)?.[1]||0]).filter(x=>x[1]>0)):'<p class="meta">還沒有資料</p>';
+ $('#bycat').innerHTML=L.length?bars(by(e=>e.cat).sort((a,b)=>b[1]-a[1])):'<p class="meta">還沒有資料</p>';
+ const paid=[0,0],owe=[0,0];
+ L.forEach(e=>{const a=+e.amt||0,w=+e.who||0;paid[w]+=a;if(e.split==='own')owe[w]+=a;else{owe[0]+=a/2;owe[1]+=a/2}});
+ const diff=paid[0]-owe[0];
+ $('#settle').innerHTML=`<p>${esc(st.names[0])} 付了 ₩${fmt(paid[0])}・${esc(st.names[1])} 付了 ₩${fmt(paid[1])}</p><p style="font-size:20px;font-weight:900;margin:6px 0">${Math.abs(diff)<1?'目前剛好打平 👍':`${esc(st.names[diff>0?1:0])} 要給 ${esc(st.names[diff>0?0:1])} ₩${fmt(Math.abs(diff))}（約 NT$ ${fmt(nt(Math.abs(diff)))}）`}</p>`;
+ $('#etab tbody').innerHTML=L.map(e=>`<tr><td>${esc(dl[e.date]||e.date)}</td><td>${esc(e.name)}<div class="meta">${esc(st.names[+e.who]||'')}・${e.split==='own'?'自己的':'平分'}</div></td><td>${esc(e.cat)}</td><td>${esc(e.pay)}</td><td class="n">₩${fmt(+e.amt||0)}</td><td class="n">${fmt(nt(+e.amt||0))}</td><td><button class="btn" data-del="${esc(e.id)}" aria-label="刪除">刪除</button></td></tr>`).join('');
+ $('#empty').style.display=L.length?'none':'block';
+}
+$('#ef').addEventListener('submit',async ev=>{ev.preventDefault();
+ const e={id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:$('#ed').value,name:$('#en').value.trim(),amt:+$('#ea').value,cat:$('#ec').value,pay:$('#ep').value,who:+$('#ew').value,split:$('#es').value,ts:new Date().toISOString()};
+ if(!e.name||!(e.amt>0))return;
+ exps.push(e);LS.set('exps',exps);renderMoney();$('#en').value='';$('#ea').value='';$('#en').focus();
+ push({action:'add',e:{...e,payer:st.names[e.who]||''}});
+});
+$('#etab').addEventListener('click',async ev=>{const b=ev.target.closest('[data-del]');if(!b)return;
+ if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='確定刪除？';setTimeout(()=>{if(b.isConnected){b.dataset.c='';b.textContent='刪除'}},3000);return}
+ const id=b.dataset.del;exps=exps.filter(x=>x.id!==id);LS.set('exps',exps);renderMoney();
+ push({action:'del',id});
+});
+$('#nsave').addEventListener('click',()=>{st.names=[$('#n0').value.trim()||'我',$('#n1').value.trim()||'鈺淳'];saveSt();renderMoney()});
+
+/* ===== 清單 ===== */
+const PREP=[
+['p1','護照（效期 6 個月以上）'],['p2','K-ETA：台灣旅客暫時免申請的措施，出發前到 k-eta.go.kr 確認 12/31 入境仍適用'],['p3','入境卡：電子入境卡網站 12/14–1/6 維修，準備一支筆在飛機上填紙本（英文、生日 8 碼、飯店英文名、目的勾 Tour、簽名）'],
+['p4','電子機票存在手機（去程 12/31 02:50、回程 1/4 22:10）'],['p5','打電話給 Withus Ocean：12/31 早上寄放行李、報到地點（可能跟飯店不同）'],['p6','Visit Busan Pass 買好，到金海機場換實體卡並掃 QR 開卡'],
+['p7','預約天空膠囊列車 12/31 15:00 尾浦→青沙浦'],['p8','預約跨年夜晚餐（갯벌의조개 或 첨벙）'],['p9','確認 1/1 新世界 Centum、樂天 Outlet 有營業'],['p10','確認 Lizon 醫美 1/4 14:00 預約、問清楚價目表與是否含稅'],
+['p11','決定 1/4 李在模披薩怎麼排（行李在西面、店在南浦）'],['p12','eSIM 或網卡（Klook 5 天吃到飽約台幣 277）'],['p13','下載 Naver Map、Papago 翻譯、Kakao T 或 Uber（韓國 Google 地圖導航不完整）'],
+['p14','帶台幣現鈔到釜山換錢所換（南浦、西面最好）＋信用卡'],['p15','WOWPASS 或 T-money 交通卡'],['p16','旅平險、海外突發疾病險'],['p17','新世界 3F 會員卡、Olive Young 95 折券先存好']];
+const PACK=[['k1','轉接頭（韓國 220V、圓形雙孔 C／F 型）'],['k2','羽絨外套、發熱衣、毛帽、圍巾、手套'],['k3','口罩（擋風）、暖暖包'],['k4','好走的鞋'],['k5','行動電源放隨身行李，不能託運'],['k6','一支筆（填入境卡）'],['k7','護唇膏、乳液（冬天很乾）'],['k8','摺疊購物袋、可裝棉被的大袋子'],['k9','常備藥'],['k10','泳衣（ClubD Oasis 水上樂園，需要的話）']];
+const SHOP0=['SCENTICA 廣安里限定香（田浦店）','HETRAS 香氛、護手霜（海雲台）','TAMBURINS 香水（新世界 1F）','BUSAN BADA SAND（甘川洞）','Clam Sand 貝殼夾心餅（青沙浦）','XOCOSILOK 夾心餅乾','麝香葡萄（西面站地下街）','棉被（國際市場）','PDRN 修護霜（藥局）','Flipbook 手翻書（甘川洞）'];
+function chkList(sel,arr){$(sel).innerHTML=arr.map(([id,t])=>`<li class="${st.checks[id]?'done':''}"><input type="checkbox" id="${id}" ${st.checks[id]?'checked':''}><span><label for="${id}" style="color:inherit;font-size:16px;margin:0">${t}</label></span></li>`).join('')}
+function renderLists(){chkList('#prep',PREP);chkList('#pack',PACK)}
+['#prep','#pack'].forEach(s=>$(s).addEventListener('change',e=>{st.checks[e.target.id]=e.target.checked;saveSt();renderLists()}));
+
+/* ===== 實用資訊 ===== */
+const INFO=[
+['住宿','Gwangalli Withus Ocean（12/31）',`<p>부산 수영구 광남로94번길 16（20F）<br>TEL +82-51-757-7891</p><p class="meta">Check-in 16:00–23:00・Check-out 12:00<br>訂房網站提醒：報到地點可能跟飯店不同，入住前一天要打電話給飯店確認。<br>資料來源：<a href="https://hk.trip.com/hotels/busan-hotel-detail-76227172/gwangalli-withus-ocean/">Trip.com</a></p>`],
+['住宿','釜山西面皇后飯店 Queens Hotel Seomyeon（1/1–1/4）',`<p>56, Bujeon-ro, Busanjin-gu, Busan<br>TEL +82-51-806-8871</p><p class="meta">退房 12:00・西面站、釜岩站走路約 9 分鐘<br>脆友：會用 LINE 傳訊息、老闆熱心、浴室有電棒捲。<br>地址與電話來自訂房比價網站，以你的訂房確認信為準。</p>`],
+['入境','入境卡與 K-ETA',`<ul style="padding-left:18px;margin:6px 0"><li>電子入境卡網站 <b>2026/12/14 22:30–2027/1/6</b> 維修，改填紙本入境卡（飛機上或機場拿）。</li><li>用英文填，生日寫 8 碼，在韓地址寫飯店英文名（Gwangalli Withus Ocean），目的勾 Tour，記得簽名、帶一支筆。</li><li>已登錄 SES 自動通關的人不用填。</li><li>K-ETA：台灣旅客目前暫時免申請，出發前到 <a href="https://www.k-eta.go.kr">k-eta.go.kr</a> 確認。</li></ul><p class="meta">入境卡資訊來自脆友 12/15 分享，見「脆友情報」的入境。</p>`],
+['交通','在釜山移動',`<ul style="padding-left:18px;margin:6px 0"><li>金海機場 → 市區：金海輕軌到沙上站轉地鐵 2 號線（往海雲台／廣安）；到西面也是 2 號線。</li><li>WOWPASS、T-money 交通卡在便利商店儲值，地鐵公車都能刷。</li><li>計程車用 <b>Kakao T</b> 或 <b>Uber</b> 叫，記得要收據；跨年夜海邊很難叫車。</li><li>地圖用 <b>Naver Map</b>，Google 地圖在韓國的導航不完整。每個點都有 Naver ↗ 連結。</li><li>Visit Busan Pass：機場和釜山站有 24 小時自助領卡機，領卡後要掃卡片背面 QR 開卡；釜山站午夜後大廳會關。</li></ul>`],
+['回程','1/4 去機場與退稅',`<p>西面 → 金海機場：地鐵 2 號線到沙上站轉金海輕軌（約 50 分鐘），或計程車約 30–40 分鐘。22:10 起飛，建議 <b>20:00 前</b>到。</p><p class="meta">手上有退稅單的話，託運前先辦退稅（見「<a href="#tax">退稅</a>」）。金海機場出海關 1–4 號門有「Welcome to Busan」憑機票領小禮物（脆友）。咖啡糖在安檢後的 CU 也買得到。</p>`],
+['緊急','緊急電話',`<table><tr><td>報警</td><td class="n"><b>112</b></td></tr><tr><td>救護車、火災</td><td class="n"><b>119</b></td></tr><tr><td>韓國旅遊諮詢熱線（有中文）</td><td class="n"><b>1330</b></td></tr><tr><td>駐釜山台北代表處（上班時間）</td><td class="n">051-463-7965</td></tr><tr><td>外交部旅外國人急難救助（從韓國撥）</td><td class="n">+886-800-085-095</td></tr></table><p class="meta">駐釜山辦事處的 24 小時急難救助手機請先到 <a href="https://www.roc-taiwan.org/krpus/">官網</a> 查好存起來。台灣手機漫遊撥韓國號碼：前面加 +82，去掉開頭的 0。</p>`],
+['醫美','醫美前先問清楚',`<ul style="padding-left:18px;margin:6px 0"><li>完整價目表、是否含稅（VAT 10%）、探頭與麻醉是否另計。</li><li>有沒有中文翻譯、要等多久。</li><li>醫美療程在韓國也可以辦退稅（部分診所），結帳時問。</li></ul><p class="meta">群組裡的診所口碑整理在「脆友情報」的醫美。</p>`],
+['其他','電壓、付款、網路',`<p class="meta">韓國 220V、圓形雙孔插座（C／F 型），要帶轉接頭；手機、相機充電器多半支援 100–240V。<br>大部分店能刷卡，市場、糖餅攤、換錢所要現金。<br>韓國沒有給小費的習慣。<br>eSIM：脆友推 Klook 5 天吃到飽台幣 277、6 天 294，可開熱點。</p>`]];
+$('#ilist').innerHTML=INFO.map(x=>`<div class="card"><div class="meta">${x[0]}</div><h3>${x[1]}</h3>${x[2]}</div>`).join('')+
+`<div class="card" style="grid-column:1/-1"><div class="meta">常用韓文（點開給店員看）</div><h3>指著念就好</h3><table><thead><tr><th>韓文</th><th>念法</th><th>意思</th></tr></thead><tbody>${[
+['두 명이에요','tu myŏng-i-e-yo','兩位'],['예약했어요','ye-yak-hae-sseo-yo','我有預約'],['이거 주세요','i-geo ju-se-yo','我要這個'],['추천 메뉴 뭐예요?','chu-cheon me-nyu mwo-ye-yo','推薦什麼？'],['안 맵게 해 주세요','an maep-ge hae ju-se-yo','請不要辣'],['계산해 주세요','gye-san-hae ju-se-yo','麻煩結帳'],['카드 돼요?','ka-deu dwae-yo','可以刷卡嗎？'],['택스 리펀 돼요?','taek-seu ri-peon dwae-yo','可以退稅嗎？'],['봉투 필요 없어요','bong-tu pi-ryo eop-sseo-yo','不用袋子'],['화장실 어디예요?','hwa-jang-sil eo-di-ye-yo','廁所在哪裡？'],['여기로 가 주세요','yeo-gi-ro ga ju-se-yo','請載我到這裡（給司機看地址）'],['포장해 주세요','po-jang-hae ju-se-yo','請幫我打包外帶'],['감사합니다','gam-sa-ham-ni-da','謝謝']
+].map(r=>`<tr><td style="font-size:18px;font-weight:700">${r[0]}</td><td class="meta">${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`;
+
+/* ===== 代購 ===== */
+let buys=LS.get('buys',[]),bfil='全部',bedit=null,tblOld=false,qManual=false;
+const BST=['待買','已買到','買不到','已交貨'],KIND={g:'一般',f:'食品',c:'菸'};
+const REFUND=0.07; // 韓國退稅實拿約含稅價 7%
+const qrate=()=>+st.qrate>0?+st.qrate:0.026, qcig=()=>st.qcig!==undefined&&st.qcig!==''&&!isNaN(+st.qcig)?+st.qcig:15;
+const trOf=k=>10, preOf=(p,k)=>Math.round(p*100/(100+trOf(k))), incOf=(pre,k)=>Math.round(pre*(100+trOf(k))/100);
+function linkPrice(inc,pre,kind,after){let last='inc';
+ $(inc).addEventListener('input',()=>{last='inc';const v=+$(inc).value;$(pre).value=v?preOf(v,$(kind).value):'';after&&after()});
+ $(pre).addEventListener('input',()=>{last='pre';const v=+$(pre).value;$(inc).value=v?incOf(v,$(kind).value):'';after&&after()});
+ $(kind).addEventListener('change',()=>{if(last==='inc'){const v=+$(inc).value;$(pre).value=v?preOf(v,$(kind).value):''}else{const v=+$(pre).value;$(inc).value=v?incOf(v,$(kind).value):''}after&&after()});}
+function bAuto(p,kind){return {x:Math.round(p*qrate()),q:Math.round(p*qrate()*(kind==='c'?1+qcig()/100:1))}}
+function bCalc(b){
+ const q=Math.max(1,+b.qty||1),p=+b.price||0,pre=+b.pre||(p?preOf(p,b.kind):0),a=bAuto(p,b.kind);
+ const qu=+b.quote>0?+b.quote:a.q, refund=b.tf?Math.round(p*q*REFUND):0, costJ=p*q-refund, costN=Math.round(costJ*rate());
+ return {q,p,pre,x:a.x,auto:a.q,qu,qt:qu*q,refund,costJ,costN,profit:qu*q-costN};
+}
+function bFormAuto(){const p=+$('#bprice').value||0,a=bAuto(p,$('#bkind').value);$('#bx').value=p?a.x:'';$('#bxr').textContent=qrate();if(!qManual)$('#bquote').value=p?a.q:'';bPrev()}
+function bPrev(){const c=bCalc({qty:$('#bqty').value,price:$('#bprice').value,pre:$('#bpre').value,kind:$('#bkind').value,tf:$('#btf').value==='1',quote:$('#bquote').value});
+ $('#bprev').innerHTML=c.p?`<div class="kpi" style="gap:16px"><div>報價${c.q>1?`（×${c.q}）`:''}<b style="font-size:22px">NT$ ${fmt(c.qt)}</b><span class="meta">${qManual?'自訂報價':$('#bkind').value==='c'?`₩${fmt(c.p)} × ${qrate()} × ${1+qcig()/100}`:`₩${fmt(c.p)} × ${qrate()}`}</span></div><div>預估賺<b style="font-size:22px;color:${c.profit<0?'var(--coral)':'var(--sea)'}">NT$ ${fmt(c.profit)}</b><span class="meta">成本約 NT$ ${fmt(c.costN)}${c.refund?`（已扣退稅約 ₩${fmt(c.refund)}）`:''}</span></div></div>`:'<p class="meta" style="margin:0">填標價或未稅單價，會自動算出另一個、× 報價匯率的價錢、報價和預估賺多少。</p>'}
+linkPrice('#bprice','#bpre','#bkind',bFormAuto);
+$('#bquote').addEventListener('input',()=>{qManual=$('#bquote').value!=='';bPrev()});
+['#bqty','#btf'].forEach(id=>$(id).addEventListener('input',bPrev));$('#bkind').addEventListener('change',bFormAuto);
+function renderBuy(){
+ $('#qrate').value=qrate();$('#qcig').value=qcig();$('#bsetsum').textContent=`韓元標價 × ${qrate()}、菸 +${qcig()}%`;$('#bxr').textContent=qrate();
+ const L=[...buys].sort((a,b)=>String(a.who).localeCompare(String(b.who),'zh-Hant')||String(a.ts).localeCompare(String(b.ts)));
+ const ok=L.filter(b=>b.stat!=='買不到');const C=ok.map(bCalc);
+ const quote=C.reduce((s,c)=>s+c.qt,0),unpaid=ok.reduce((s,b,i)=>s+(b.paid?0:C[i].qt),0),profit=C.reduce((s,c)=>s+c.profit,0),cost=C.reduce((s,c)=>s+c.costN,0);
+ $('#bkpi').innerHTML=`<div>報價合計<b>NT$ ${fmt(quote)}</b><span class="meta">${ok.length} 項・待買 ${L.filter(b=>b.stat==='待買').length} 項</span></div><div>還沒收的錢<b>NT$ ${fmt(unpaid)}</b></div><div>預估賺<b style="color:${profit<0?'var(--coral)':'var(--sea)'}">NT$ ${fmt(profit)}</b><span class="meta">成本約 NT$ ${fmt(cost)}</span></div>`;
+ $('#bwholist').innerHTML=[...new Set(L.map(b=>b.who))].map(w=>`<option value="${esc(w)}">`).join('');
+ const people=['全部',...new Set(L.map(b=>b.who))];if(!people.includes(bfil))bfil='全部';
+ $('#bfil').innerHTML=people.map(p=>`<button class="${p===bfil?'on':''}">${esc(p)}</button>`).join('');
+ const groups={};L.filter(b=>bfil==='全部'||b.who===bfil).forEach(b=>(groups[b.who]=groups[b.who]||[]).push(b));
+ $('#blist').innerHTML=Object.entries(groups).map(([w,arr])=>{
+  const g=arr.filter(b=>b.stat!=='買不到'),gc=g.map(bCalc);const gq=gc.reduce((s,c)=>s+c.qt,0),gu=g.reduce((s,b,i)=>s+(b.paid?0:gc[i].qt),0),gp=gc.reduce((s,c)=>s+c.profit,0);
+  const srcs=[...new Set(arr.map(b=>b.src).filter(Boolean))].join('、');
+  return `<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h3>${esc(w)}${srcs?` <span class="tag">${esc(srcs)}</span>`:''}</h3><button class="btn" data-copy="${esc(w)}">複製明細給 ${esc(w)}</button></div>
+  <p class="meta">應收 NT$ ${fmt(gq)}・<b style="color:var(--coral)">未收 NT$ ${fmt(gu)}</b>・預估賺 NT$ ${fmt(gp)}</p>
+  <ul class="chk">${arr.map(b=>{const c=bCalc(b);return `<li style="flex-wrap:wrap" class="${b.stat==='買不到'?'done':''}"><div style="flex:1 1 240px"><span style="font-weight:700">${esc(b.item)}</span> ×${c.q} <span class="tag ${b.kind==='c'?'eat':''}">${KIND[b.kind]||'一般'}</span>${b.shop?`<span class="meta">${esc(b.shop)}</span>`:''}
+   <div class="meta">${c.p?`標價 ₩${fmt(c.p)}／未稅 ₩${fmt(c.pre)}・×${qrate()} NT$ ${fmt(c.x)}・報價 NT$ ${fmt(c.qu)}${c.q>1?`×${c.q}＝NT$ ${fmt(c.qt)}`:''}・<b>賺 NT$ ${fmt(c.profit)}</b>${b.tf?`・退稅約 ₩${fmt(c.refund)}`:''}`:'還沒填價錢'}${b.pay?`・${esc(b.pay)}`:''}${b.src?`・來源 ${esc(b.src)}`:''}${b.note?`・${esc(b.note)}`:''}</div></div>
+   <select data-st="${esc(b.id)}" aria-label="狀態" style="width:auto">${BST.map(x=>`<option ${x===b.stat?'selected':''}>${x}</option>`).join('')}</select>
+   <label style="display:flex;gap:6px;align-items:center;margin:0;color:var(--ink);font-size:15px"><input type="checkbox" data-paid="${esc(b.id)}" ${b.paid?'checked':''} style="width:22px;height:22px;min-height:0">已收款</label>
+   <button class="btn" data-edit="${esc(b.id)}">修改</button><button class="btn" data-bdel="${esc(b.id)}">刪除</button></li>`}).join('')}</ul></div>`}).join('')||'<div class="card"><p class="meta">還沒有代購項目。上面新增第一筆吧。</p></div>';
+ bPrev();
+}
+function buyOp(b){const c=bCalc(b);return {action:'buy',x:{...b,pre:c.pre,x24:c.x,qu:c.qu,qt:c.qt,costN:c.costN,profit:c.profit}}}
+function saveBuy(b){b.ts=b.ts||new Date().toISOString();const i=buys.findIndex(x=>x.id===b.id);if(i<0)buys.push(b);else buys[i]=b;LS.set('buys',buys);renderBuy();push(buyOp(b))}
+function resetBF(){bedit=null;qManual=false;$('#bf').reset();$('#bqty').value=1;$('#bx').value='';$('#bsave').textContent='新增';$('#bftitle').textContent='新增代購';$('#bcancel').style.display='none';bPrev()}
+$('#bf').addEventListener('submit',e=>{e.preventDefault();const who=$('#bwho').value.trim(),item=$('#bitem').value.trim();if(!who||!item)return;
+ const old=bedit?buys.find(x=>x.id===bedit):null;
+ saveBuy({id:old?old.id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),who,src:$('#bsrc').value.trim(),item,kind:$('#bkind').value,qty:Math.max(1,+$('#bqty').value||1),price:+$('#bprice').value||0,pre:+$('#bpre').value||0,quote:+$('#bquote').value||0,shop:$('#bshop').value.trim(),pay:$('#bpay').value,tf:$('#btf').value==='1',stat:$('#bstat').value,paid:old?!!old.paid:false,note:$('#bnote').value.trim(),ts:old?old.ts:''});
+ const kw=who,ks=$('#bsrc').value,kp=$('#bpay').value;resetBF();$('#bwho').value=kw;$('#bsrc').value=ks;$('#bpay').value=kp;$('#bitem').focus()});
+$('#bcancel').addEventListener('click',resetBF);
+$('#qsave').addEventListener('click',()=>{const r=+$('#qrate').value,c=$('#qcig').value;if(r>0)st.qrate=r;if(c!==''&&!isNaN(+c))st.qcig=+c;saveSt();renderBuy();bFormAuto()});
+$('#bfil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bfil=b.textContent;renderBuy()});
+$('#blist').addEventListener('change',e=>{const t=e.target;const id=t.dataset.st||t.dataset.paid;const b=buys.find(x=>x.id===id);if(!b)return;
+ if(t.dataset.st)b.stat=t.value;else b.paid=t.checked;saveBuy({...b})});
+$('#blist').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.edit){const b=buys.find(x=>x.id===t.dataset.edit);if(!b)return;const c=bCalc(b);bedit=b.id;$('#bwho').value=b.who;$('#bsrc').value=b.src||'';$('#bitem').value=b.item;$('#bkind').value=b.kind||'g';$('#bqty').value=b.qty;$('#bprice').value=b.price||'';$('#bpre').value=b.price?c.pre:'';$('#bx').value=b.price?c.x:'';$('#bquote').value=c.p?c.qu:'';qManual=!!(c.p&&c.qu!==c.auto);$('#bshop').value=b.shop||'';$('#bpay').value=b.pay||'現金';$('#btf').value=b.tf?'1':'0';$('#bstat').value=b.stat;$('#bnote').value=b.note||'';$('#bsave').textContent='儲存修改';$('#bftitle').textContent='修改代購';$('#bcancel').style.display='';bPrev();$('#bf').scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(t.dataset.bdel){if(t.dataset.c!=='1'){t.dataset.c='1';t.textContent='確定刪除？';setTimeout(()=>{if(t.isConnected){t.dataset.c='';t.textContent='刪除'}},3000);return}
+  buys=buys.filter(x=>x.id!==t.dataset.bdel);LS.set('buys',buys);renderBuy();push({action:'buydel',id:t.dataset.bdel});return}
+ if(t.dataset.copy){const w=t.dataset.copy;const arr=buys.filter(b=>b.who===w);const ok=arr.filter(b=>b.stat!=='買不到');
+  const lines=[`${w} 的釜山代購明細`,...arr.map(b=>{const c=bCalc(b);return b.stat==='買不到'?`・${b.item} ×${c.q}（買不到，不收錢）`:`・${b.item} ×${c.q}　NT$ ${fmt(c.qt)}${b.stat==='待買'?'（還沒買）':''}`}),`合計 NT$ ${fmt(ok.reduce((s,b)=>s+bCalc(b).qt,0))}`];
+  const un=ok.filter(b=>!b.paid).reduce((s,b)=>s+bCalc(b).qt,0);if(un)lines.push(`尚未付款 NT$ ${fmt(un)}`);
+  try{await navigator.clipboard.writeText(lines.join('\n'));t.textContent='已複製，貼到 LINE 就好'}catch(err){t.textContent='複製失敗，請再按一次'}
+  setTimeout(()=>{if(t.isConnected)t.textContent='複製明細給 '+w},2500)}});
+
+/* ===== 想買的東西 ===== */
+let wants=LS.get('wants',[]),wfil='全部',wedit=null;
+if(!wants.length&&!LS.get('wantInit',false)){wants=SHOP0.map((t,i)=>({id:'w_s'+i,item:t,done:false})).map(w=>({forWho:'自己',ch:'',kind:'g',qty:1,price:0,pre:0,pay:'',note:'',ts:'',...w}));LS.set('wants',wants);LS.set('wantInit',true)}
+linkPrice('#wprice','#wpre','#wkind');
+const wCalc=w=>{const q=Math.max(1,+w.qty||1),p=+w.price||0;return {q,p,pre:+w.pre||(p?preOf(p,w.kind):0),tot:p*q}};
+function wantOp(w){const c=wCalc(w);return {action:'want',x:{...w,pre:c.pre,tot:c.tot,ntd:nt(c.tot)}}}
+function renderWant(){
+ const L=[...wants].sort((a,b)=>String(a.forWho).localeCompare(String(b.forWho),'zh-Hant')||String(a.ts).localeCompare(String(b.ts)));
+ const tot=L.reduce((s,w)=>s+wCalc(w).tot,0),bought=L.filter(w=>w.done).reduce((s,w)=>s+wCalc(w).tot,0);
+ $('#wkpi').innerHTML=`<div>預計花費<b>₩${fmt(tot)}</b><span class="meta">約 NT$ ${fmt(nt(tot))}・${L.length} 項</span></div><div>已買<b>${L.filter(w=>w.done).length} 項</b><span class="meta">₩${fmt(bought)}（約 NT$ ${fmt(nt(bought))}）</span></div><div>還沒買<b>${L.filter(w=>!w.done).length} 項</b></div>`;
+ const fs=['全部','還沒買',...new Set(L.map(w=>w.forWho||'自己'))];if(!fs.includes(wfil))wfil='全部';
+ $('#wfil').innerHTML=fs.map(p=>`<button class="${p===wfil?'on':''}">${esc(p)}</button>`).join('');
+ const groups={};L.filter(w=>wfil==='全部'||(wfil==='還沒買'?!w.done:(w.forWho||'自己')===wfil)).forEach(w=>(groups[w.forWho||'自己']=groups[w.forWho||'自己']||[]).push(w));
+ $('#wlist2').innerHTML=Object.entries(groups).map(([f,arr])=>`<div class="card"><h3>買給 ${esc(f)}</h3><p class="meta">${arr.length} 項・約 ₩${fmt(arr.reduce((s,w)=>s+wCalc(w).tot,0))}</p><ul class="chk">${arr.map(w=>{const c=wCalc(w);return `<li style="flex-wrap:wrap" class="${w.done?'done':''}"><input type="checkbox" data-wd="${esc(w.id)}" ${w.done?'checked':''} aria-label="已買"><div style="flex:1 1 220px"><span style="font-weight:700">${esc(w.item)}</span>${c.q>1?` ×${c.q}`:''}<div class="meta">${w.ch?`${esc(w.ch)}・`:''}${c.p?`標價 ₩${fmt(c.p)}／未稅 ₩${fmt(c.pre)}${c.q>1?`・小計 ₩${fmt(c.tot)}`:''}（約 NT$ ${fmt(nt(c.tot))}）`:'價錢未填'}${w.pay?`・${esc(w.pay)}`:''}${w.note?`・${esc(w.note)}`:''}</div></div><button class="btn" data-wedit="${esc(w.id)}">修改</button><button class="btn" data-wdel="${esc(w.id)}">刪除</button></li>`}).join('')}</ul></div>`).join('')||'<div class="card"><p class="meta">清單是空的。</p></div>';
+}
+function saveWant(w){w.ts=w.ts||new Date().toISOString();const i=wants.findIndex(x=>x.id===w.id);if(i<0)wants.push(w);else wants[i]=w;LS.set('wants',wants);renderWant();push(wantOp(w))}
+function resetWF(){wedit=null;$('#wf').reset();$('#wqty').value=1;$('#wfor').value='自己';$('#wsave').textContent='新增';$('#wftitle').textContent='新增想買的東西';$('#wcancel').style.display='none'}
+$('#wf').addEventListener('submit',e=>{e.preventDefault();const item=$('#witem').value.trim();if(!item)return;const old=wedit?wants.find(x=>x.id===wedit):null;
+ saveWant({id:old?old.id:'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),item,forWho:$('#wfor').value.trim()||'自己',ch:$('#wch').value.trim(),kind:$('#wkind').value,qty:Math.max(1,+$('#wqty').value||1),price:+$('#wprice').value||0,pre:+$('#wpre').value||0,pay:$('#wpay').value,done:old?!!old.done:false,note:$('#wnote').value.trim(),ts:old?old.ts:''});
+ const kf=$('#wfor').value,kp=$('#wpay').value;resetWF();$('#wfor').value=kf;$('#wpay').value=kp;$('#witem').focus()});
+$('#wcancel').addEventListener('click',resetWF);
+$('#wfil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wfil=b.textContent;renderWant()});
+$('#wlist2').addEventListener('change',e=>{const w=wants.find(x=>x.id===e.target.dataset.wd);if(w){w.done=e.target.checked;saveWant({...w})}});
+$('#wlist2').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.wedit){const w=wants.find(x=>x.id===t.dataset.wedit);if(!w)return;const c=wCalc(w);wedit=w.id;$('#witem').value=w.item;$('#wfor').value=w.forWho||'自己';$('#wch').value=w.ch||'';$('#wkind').value=w.kind||'g';$('#wqty').value=w.qty||1;$('#wprice').value=w.price||'';$('#wpre').value=w.price?c.pre:'';$('#wpay').value=w.pay||'現金';$('#wnote').value=w.note||'';$('#wsave').textContent='儲存修改';$('#wftitle').textContent='修改想買的東西';$('#wcancel').style.display='';$('#wf').scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(t.dataset.wdel){if(t.dataset.c!=='1'){t.dataset.c='1';t.textContent='確定刪除？';setTimeout(()=>{if(t.isConnected){t.dataset.c='';t.textContent='刪除'}},3000);return}
+  wants=wants.filter(x=>x.id!==t.dataset.wdel);LS.set('wants',wants);renderWant();push({action:'wantdel',id:t.dataset.wdel})}});
+
+/* ===== 退稅計算 ===== */
+function taxCalc(){const p=+$('#taxin').value||0;const vat=Math.floor(p/11);const lo=Math.round(p*0.05),hi=Math.round(p*0.08);
+ $('#taxout').textContent=p?`約 ₩${fmt(lo)}–${fmt(hi)}`:'₩0';
+ $('#taxmeta').textContent=p?`≈ NT$ ${fmt(nt(lo))}–${fmt(nt(hi))}・含在價錢裡的稅是 ₩${fmt(vat)}，扣掉退稅公司手續費後實拿大約 5–8%${p<15000?'・未滿 ₩15,000，這筆不能退':'・達到 ₩15,000 門檻'}`:'輸入金額看看';}
+$('#taxin').addEventListener('input',taxCalc);
+
+/* ===== 倒數 ===== */
+(()=>{const t0=new Date(2026,11,31),n=new Date();const d0=new Date(n.getFullYear(),n.getMonth(),n.getDate());const dd=Math.round((t0-d0)/864e5);
+ $('#cd').innerHTML=dd>0?`出發倒數 <b>${dd}</b> 天`:dd>-5?`旅行第 <b>${1-dd}</b> 天，玩得開心！`:'旅程結束，歡迎回家';})();
+
+/* ===== 路由 ===== */
+const VIEWS=['plan','food','shop','intel','clinic','won','weather','tax','money','buy','want','lists','info'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'plan';
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));if(v==='clinic')renderClinic();
+ document.querySelectorAll('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+renderDays();renderFood();renderShop();renderIntel();renderWon();renderMoney();renderLists();renderBuy();renderWant();route();
+
+/* ===== Google 試算表同步 ===== */
+const SHEET_URL_IN_CODE='';  // 也可以直接把 Apps Script 網址貼在這兩個引號中間
+(()=>{const p=new URLSearchParams(location.search).get('sheet');if(p&&/^https:\/\/script\.google\.com\//.test(p)){LS.set('sheet',p);history.replaceState(null,'',location.pathname+location.hash)}})();
+const sheetUrl=()=>LS.get('sheet','')||SHEET_URL_IN_CODE;
+$('#surl').value=sheetUrl();
+let queue=LS.get('queue',[]),busy=false;
+const setSt=t=>{$('#syncst').textContent=t};
+function push(op){if(!sheetUrl())return;queue.push(op);LS.set('queue',queue);flush()}
+async function flush(){
+ if(busy||!queue.length||!sheetUrl())return;busy=true;
+ try{while(queue.length){const op=queue[0];
+   const TB=['buy','buydel','want','wantdel'];if(tblOld&&TB.includes(op.action)){const i=queue.findIndex(o=>!TB.includes(o.action));if(i<0)break;queue.push(...queue.splice(0,i));continue}
+   const r=await (await fetch(sheetUrl(),{method:'POST',body:JSON.stringify(op)})).json();
+   if(!r.ok){if(String(r.error).includes('unknown action')&&TB.includes(op.action)){tblOld=true;continue}throw new Error(r.error||'fail')}queue.shift();LS.set('queue',queue)}
+  setSt('✅ 已存到 Google 試算表，兩人看到的是同一份。');
+ }catch(e){setSt(`⚠️ 目前連不上試算表，有 ${queue.length} 筆會在有網路時自動補存。`)}
+ busy=false;
+}
+async function pull(){
+ if(!sheetUrl()){setSt('還沒連上 Google 試算表，記帳先存在這台手機。');return}
+ try{const r=await (await fetch(sheetUrl()+'?action=list&_='+Date.now())).json();
+  if(!r.ok)throw new Error(r.error||'fail');
+  const pendDel=new Set(queue.filter(o=>o.action==='del').map(o=>o.id));
+  const pendAdd=queue.filter(o=>o.action==='add').map(o=>o.e);
+  const nd=v=>{v=String(v??'');if(v==='pre'||/^\d{4}-\d{2}-\d{2}$/.test(v))return v;const d=new Date(v);return isNaN(d)?v:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+  const remote=(r.expenses||[]).filter(x=>x&&x.id&&!pendDel.has(String(x.id))).map(x=>({id:String(x.id),date:nd(x.date),name:String(x.name),amt:+x.amt||0,cat:String(x.cat),pay:String(x.pay),who:+x.who||0,split:x.split==='own'?'own':'split',ts:String(x.ts||'')}));
+  const ids=new Set(remote.map(x=>x.id));
+  const synced=LS.get('synced',{});
+  exps.filter(x=>!ids.has(x.id)&&!synced[x.id]&&!pendAdd.some(p=>p.id===x.id)).forEach(x=>{queue.push({action:'add',e:x});pendAdd.push(x)});
+  LS.set('queue',queue);
+  exps=[...remote,...pendAdd.filter(x=>!ids.has(x.id))];
+  const sy={};exps.forEach(x=>sy[x.id]=1);LS.set('synced',sy);LS.set('exps',exps);
+  if(r.state&&typeof r.state==='object'&&!queue.some(o=>o.action==='state')){const d=r.state;
+   st={names:Array.isArray(d.names)&&d.names.length===2?d.names.map(String):st.names,checks:d.checks&&typeof d.checks==='object'?{...d.checks}:st.checks,shop:Array.isArray(d.shop)?d.shop.map(x=>({id:String(x.id),t:String(x.t),done:!!x.done})):st.shop,rate:+d.rate>0?+d.rate:0,qrate:+d.qrate>0?+d.qrate:0.026,qcig:d.qcig!==undefined&&!isNaN(+d.qcig)?+d.qcig:15};LS.set('state',st)}
+  else if(!r.state){queue.push({action:'state',state:st});LS.set('queue',queue)}
+  const KD=['g','f','c'];
+  const merge=(arr,cur,lsKey,syKey,addA,delA,map,op)=>{const pend=new Set(queue.filter(o=>o.action===delA).map(o=>o.id));const pb=queue.filter(o=>o.action===addA).map(o=>o.x||o.b);
+   const rb=arr.filter(x=>x&&x.id&&!pend.has(String(x.id))).map(map);const rid=new Set(rb.map(x=>x.id));const sy=LS.get(syKey,{});
+   cur.filter(x=>!rid.has(x.id)&&!sy[x.id]&&!pb.some(p=>p.id===x.id)).forEach(x=>{queue.push(op(x));pb.push(x)});LS.set('queue',queue);
+   const out=[...rb.map(x=>pb.find(p=>p.id===x.id)||x),...pb.filter(x=>!rid.has(x.id))];const s2={};out.forEach(x=>s2[x.id]=1);LS.set(syKey,s2);LS.set(lsKey,out);return out};
+  if(Array.isArray(r.buys)&&Array.isArray(r.wants)){tblOld=false;
+   buys=merge(r.buys,buys,'buys','bsynced','buy','buydel',x=>({id:String(x.id),who:String(x.who),src:String(x.src||''),item:String(x.item),kind:KD.includes(String(x.kind))?String(x.kind):'g',qty:+x.qty||1,price:+x.price||0,pre:+x.pre||0,quote:+x.quote||0,shop:String(x.shop||''),pay:String(x.pay||''),tf:x.tf===true,stat:BST.includes(String(x.stat))?String(x.stat):'待買',paid:x.paid===true,note:String(x.note||''),ts:String(x.ts||'')}),buyOp);
+   wants=merge(r.wants,wants,'wants','wsynced','want','wantdel',x=>({id:String(x.id),item:String(x.item),forWho:String(x.forWho||'自己'),ch:String(x.ch||''),kind:x.kind==='f'?'f':'g',qty:+x.qty||1,price:+x.price||0,pre:+x.pre||0,pay:String(x.pay||''),done:x.done===true,note:String(x.note||''),ts:String(x.ts||'')}),wantOp);}
+  else tblOld=true;
+  const okMsg=t=>tblOld?`⚠️ 試算表的 Apps Script 還是舊版，${t}先存在這台手機。更新 Apps Script 並部署新版本後，就會自動存到試算表。`:`✅ ${t}已存到 Google 試算表。`;
+  $('#buyst').textContent=okMsg('代購');$('#wantst').textContent=okMsg('想買清單');
+  renderMoney();renderLists();renderWon();renderBuy();renderWant();
+  setSt('✅ 已連上 Google 試算表，兩人看到的是同一份。');flush();
+ }catch(e){setSt('⚠️ 目前連不上試算表，記帳先存在這台手機，有網路時會自動補存。請確認網址是「網頁應用程式」的 /exec 網址，存取權設為「所有人」。')}
+}
+$('#ssave').addEventListener('click',()=>{const v=$('#surl').value.trim();
+ if(v&&!/^https:\/\/script\.google\.com\/.+\/exec/.test(v)){setSt('⚠️ 網址格式不對：要以 https://script.google.com/ 開頭、/exec 結尾。');return}
+ LS.set('sheet',v);LS.set('synced',{});pull()});
+$('#sreload').addEventListener('click',pull);
+$('#scopy').addEventListener('click',async()=>{const u=sheetUrl();if(!u){$('#scopyst').textContent='請先貼上試算表網址並連線';return}
+ const link=location.origin+location.pathname+'?sheet='+encodeURIComponent(u);
+ try{await navigator.clipboard.writeText(link);$('#scopyst').textContent='已複製，用 LINE 傳給鈺淳就好'}catch(e){$('#scopyst').textContent=link}});
+addEventListener('online',flush);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+setInterval(()=>{if(!document.hidden)pull()},60000);
+pull();getRate();getWx();
+}
+</script>
+</body>
+</html>
